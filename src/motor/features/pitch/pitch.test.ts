@@ -127,7 +127,7 @@ describe("iniciarPitch", () => {
     expect(codigoError(p.aplicar({ tipo: "iniciarPitch", equipoId: b }, ADMIN))).toBe("pitch_en_curso");
     expect(codigoError(p.aplicar({ tipo: "iniciarPitch", equipoId: a }, ADMIN))).toBe("pitch_en_curso");
     // Con la ronda abierta (06) tampoco.
-    p.estado.equipos[a].estado = "invirtiendo";
+    p.ok({ tipo: "abrirInversion" }, ADMIN);
     expect(codigoError(p.aplicar({ tipo: "iniciarPitch", equipoId: b }, ADMIN))).toBe("pitch_en_curso");
     expect(p.vistaStage().pitchActual?.id).toBe(a);
   });
@@ -135,7 +135,8 @@ describe("iniciarPitch", () => {
   it("un equipo que ya pitcheó no puede volver a pitchear; el siguiente sí", () => {
     const { p, a, b } = conEquipos();
     p.ok({ tipo: "iniciarPitch", equipoId: a }, ADMIN);
-    p.estado.equipos[a].estado = "cerrado"; // forzado: el cierre de ronda es del ticket 06
+    p.ok({ tipo: "abrirInversion" }, ADMIN);
+    p.ok({ tipo: "cerrarRonda" }, ADMIN);
     expect(codigoError(p.aplicar({ tipo: "iniciarPitch", equipoId: a }, ADMIN))).toBe("ya_pitcheo");
     expect(p.vistaAdmin().siguienteEquipoId).toBe(b);
     p.ok({ tipo: "iniciarPitch", equipoId: b }, ADMIN);
@@ -196,7 +197,8 @@ describe("cancelarPitch", () => {
   it("si otro equipo ya pitcheó, la fase sigue en pitches", () => {
     const { p, a, b } = conEquipos();
     p.ok({ tipo: "iniciarPitch", equipoId: a }, ADMIN);
-    p.estado.equipos[a].estado = "cerrado";
+    p.ok({ tipo: "abrirInversion" }, ADMIN);
+    p.ok({ tipo: "cerrarRonda" }, ADMIN);
     p.ok({ tipo: "iniciarPitch", equipoId: b }, ADMIN);
     p.ok({ tipo: "cancelarPitch" }, ADMIN);
     expect(p.vistaStage().fase).toBe("pitches");
@@ -207,14 +209,16 @@ describe("mover (admin)", () => {
   it("mueve a una persona en cualquier fase y conserva sus inversiones", () => {
     const { p, ana, beto, a, b } = conEquipos();
     p.ok({ tipo: "iniciarPitch", equipoId: a }, ADMIN);
-    // Inversión preexistente (la tabla es del ticket 06): debe sobrevivir al movimiento.
-    p.estado.inversiones[`${beto}:${a}`] = { personaId: beto, equipoId: a, monto: 500, golden: false };
+    p.ok({ tipo: "abrirInversion" }, ADMIN);
+    // Inversión ya hecha: debe sobrevivir al movimiento.
+    p.ok({ tipo: "invertir", monto: 500 }, asistente(beto));
 
     p.ok({ tipo: "mover", personaId: beto, equipoId: a }, ADMIN);
     expect(p.vistaAsistente(beto).miEquipo?.id).toBe(a);
     expect(p.vistaAsistente(beto).esMiPitch).toBe(true);
     expect(p.vistaStage().pitchActual?.miembros.map((m) => m.nombre)).toEqual(["Ana", "Beto"]);
-    expect(p.estado.inversiones[`${beto}:${a}`]?.monto).toBe(500);
+    expect(p.vistaAsistente(beto).ronda?.miMonto).toBe(500);
+    expect(p.vistaAdmin().ronda?.invirtieron).toBe(1);
     // El equipo B queda vacío pero no desaparece (lo elimina el admin si quiere).
     expect(p.vistaAdmin().equipos.find((e) => e.id === b)?.miembros).toEqual([]);
 
@@ -250,18 +254,21 @@ describe("eliminarEquipo (admin)", () => {
     const { p, a } = conEquipos();
     p.ok({ tipo: "iniciarPitch", equipoId: a }, ADMIN);
     expect(codigoError(p.aplicar({ tipo: "eliminarEquipo", equipoId: a }, ADMIN))).toBe("equipo_activo");
-    p.estado.equipos[a].estado = "invirtiendo";
+    p.ok({ tipo: "abrirInversion" }, ADMIN);
     expect(codigoError(p.aplicar({ tipo: "eliminarEquipo", equipoId: a }, ADMIN))).toBe("equipo_activo");
   });
 });
 
 describe("no-spoiler de las proyecciones de pitch", () => {
   it("ninguna vista pública ni evento contiene montos", () => {
-    const { p, ana, beto, a } = conEquipos();
-    p.estado.inversiones[`${beto}:${a}`] = { personaId: beto, equipoId: a, monto: 777_777, golden: false };
+    const { p, ana, beto, caro, a, b } = conEquipos();
     p.ok({ tipo: "iniciarPitch", equipoId: a }, ADMIN);
-    const publico = JSON.stringify([p.vistaStage(), p.vistaAsistente(ana), p.eventos]);
+    p.ok({ tipo: "abrirInversion" }, ADMIN);
+    p.ok({ tipo: "invertir", monto: 777_777 }, asistente(beto));
+    p.ok({ tipo: "cerrarRonda" }, ADMIN);
+    p.ok({ tipo: "iniciarPitch", equipoId: b }, ADMIN);
+    const publico = JSON.stringify([p.vistaStage(), p.vistaAsistente(ana), p.vistaAsistente(caro), p.eventos]);
     expect(publico).not.toContain("777777");
-    expect(publico).not.toMatch(/monto/i);
+    expect(JSON.stringify(p.vistaStage())).not.toMatch(/monto/i);
   });
 });

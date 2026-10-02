@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Avatar } from "../../../componentes/Avatar";
 import { BotoneraReacciones } from "../BotoneraReacciones";
 import type { VistaAsistente, Yo } from "../tipos";
+import { PanelInversion } from "../inversion/PanelInversion";
 
 type PitchActual = NonNullable<VistaAsistente["pitchActual"]>;
 
@@ -74,7 +75,9 @@ export function PantallaPitch({
 
       {/* Hueco ticket 06: inversión (slider + atajos + timer) cuando pitch.estado === "invirtiendo"
           y no es mi equipo. Los miembros del equipo ven "no puedes invertir en tu propio equipo". */}
-      <div className="asistente__slot-inversion" data-slot="inversion" />
+      <div className="asistente__slot-inversion" data-slot="inversion">
+        {vista.ronda && <PanelInversion key={vista.ronda.equipoId} ronda={vista.ronda} />}
+      </div>
 
       {!vista.miEquipo && (
         <div className="asistente__tarjeta">

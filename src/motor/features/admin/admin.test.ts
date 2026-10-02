@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Comando, RespuestaEntrar, RespuestaLogin } from "../../../protocolo";
+import type { Comando, RespuestaEntrar, RespuestaEquipo, RespuestaLogin } from "../../../protocolo";
 import { resolverActor } from "../../identidad";
 import { ADMIN, ANONIMO, asistente, nuevaPartida, type Partida } from "../../pruebas";
 import { LOGIN_BLOQUEO_MS, LOGIN_MAX_FALLIDOS, igualesTiempoConstante } from "./comandos";
@@ -15,15 +15,14 @@ function entrarConToken(p: Partida, nombre: string) {
   return { token, id: personaId };
 }
 
-/** Fuerza estado de features que aún no tienen comandos (equipos 02, inversión 06). */
-function forzarEquipoEInversiones(p: Partida, personaId: string, equipoId: string, otroEquipoId: string) {
-  p.estado.personas[personaId].equipoId = equipoId;
-  p.estado.inversiones[`${personaId}:${otroEquipoId}`] = {
-    personaId,
-    equipoId: otroEquipoId,
-    monto: 500_000,
-    golden: true,
-  };
+function crearEquipo(p: Partida, personaId: string, nombre: string): RespuestaEquipo {
+  return p.ok({ tipo: "crearEquipo", nombre }, asistente(personaId)).respuesta as RespuestaEquipo;
+}
+
+/** Inicia el pitch de `equipoId` y abre su ronda de inversión (ticket 06). */
+function abrirRonda(p: Partida, equipoId: string) {
+  p.ok({ tipo: "iniciarPitch", equipoId }, ADMIN);
+  p.ok({ tipo: "abrirInversion" }, ADMIN);
 }
 
 describe("login de admin", () => {
@@ -136,18 +135,27 @@ describe("expulsar", () => {
     expect((otra.respuesta as RespuestaEntrar).personaId).not.toBe(ana.id);
   });
 
-  it("borra su membresía de equipo y sus inversiones (estado forzado: equipos e inversión aún sin comandos)", () => {
+  it("borra su membresía de equipo y sus inversiones", () => {
     const p = nuevaPartida();
     const ana = p.entrar("Ana");
     const beto = p.entrar("Beto");
-    forzarEquipoEInversiones(p, ana, "eqA", "eqB");
-    forzarEquipoEInversiones(p, beto, "eqB", "eqA");
+    const caro = p.entrar("Caro");
+    const eqA = crearEquipo(p, ana, "A").equipoId;
+    const eqB = crearEquipo(p, beto, "B").equipoId;
+    const eqC = crearEquipo(p, caro, "C").equipoId;
+    abrirRonda(p, eqC);
+    p.ok({ tipo: "invertir", monto: 500_000 }, asistente(ana));
+    p.ok({ tipo: "invertir", monto: 300_000 }, asistente(beto));
+    expect(p.vistaAdmin().ronda?.invirtieron).toBe(2);
 
     p.ok({ tipo: "expulsar", personaId: ana }, ADMIN);
 
-    expect(Object.values(p.estado.inversiones).map((i) => i.personaId)).toEqual([beto]);
-    expect(p.vistaAdmin().personas.filter((x) => x.equipoId === "eqA")).toEqual([]);
-    expect(p.vistaAdmin().personas.find((x) => x.id === beto)?.equipoId).toBe("eqB");
+    expect(p.vistaAdmin().ronda?.invirtieron).toBe(1);
+    expect(p.vistaAsistente(beto).ronda?.miMonto).toBe(300_000);
+    expect(p.vistaAdmin().personas.filter((x) => x.equipoId === eqA)).toEqual([]);
+    expect(p.vistaAdmin().personas.find((x) => x.id === beto)?.equipoId).toBe(eqB);
+    p.ok({ tipo: "cerrarRonda" }, ADMIN);
+    expect(p.vistaStage().ultimaRonda?.inversores).toBe(1);
   });
 
   it("rechaza una persona inexistente", () => {
@@ -174,16 +182,24 @@ describe("fusionar", () => {
     const p = nuevaPartida();
     const original = p.entrar("Ana");
     const duplicado = p.entrar("Ana P");
-    forzarEquipoEInversiones(p, original, "eqA", "eqB");
-    forzarEquipoEInversiones(p, duplicado, "eqC", "eqD");
-    p.estado.personas[original].goldenEquipoId = "eqB";
+    const beto = p.entrar("Beto");
+    const eqA = crearEquipo(p, original, "A").equipoId;
+    const eqC = crearEquipo(p, duplicado, "C").equipoId;
+    const eqB = crearEquipo(p, beto, "B").equipoId;
+    abrirRonda(p, eqB);
+    p.ok({ tipo: "invertir", monto: 500_000 }, asistente(original));
+    p.ok({ tipo: "invertir", monto: 900_000 }, asistente(duplicado));
+    expect(p.vistaAdmin().ronda?.invirtieron).toBe(2);
+    // Golden Ticket forzado: su comando es del ticket 07.
+    p.estado.personas[original].goldenEquipoId = eqB;
 
     p.ok({ tipo: "fusionar", duplicadoId: duplicado, originalId: original }, ADMIN);
 
-    expect(Object.keys(p.estado.inversiones)).toEqual([`${original}:eqB`]);
-    expect(p.estado.personas[original].equipoId).toBe("eqA");
-    expect(p.estado.personas[original].goldenEquipoId).toBe("eqB");
-    expect(p.vistaAdmin().personas.some((x) => x.equipoId === "eqC")).toBe(false);
+    expect(p.vistaAdmin().ronda?.invirtieron).toBe(1);
+    expect(p.vistaAsistente(original).ronda?.miMonto).toBe(500_000);
+    expect(p.vistaAsistente(original).miEquipo?.id).toBe(eqA);
+    expect(p.estado.personas[original].goldenEquipoId).toBe(eqB);
+    expect(p.vistaAdmin().personas.some((x) => x.equipoId === eqC)).toBe(false);
   });
 
   it("rechaza fusionar consigo misma o con inexistentes", () => {
@@ -223,8 +239,10 @@ describe("reset", () => {
     if (!r.ok) throw new Error("login falló");
     const ana = entrarConToken(p, "Ana");
     const beto = p.entrar("Beto");
-    forzarEquipoEInversiones(p, ana.id, "eqA", "eqB");
-    p.estado.fase = "pitches";
+    crearEquipo(p, ana.id, "A");
+    abrirRonda(p, crearEquipo(p, beto, "B").equipoId);
+    p.ok({ tipo: "invertir", monto: 500_000 }, asistente(ana.id));
+    // Forzado: reacciones (05), revelado (08) y recap (10) aún no tienen comandos.
     p.estado.recapPublicado = true;
     p.estado.pasoRevelado = 3;
     p.estado.reacciones.eqA = { "🔥": 10 };
@@ -245,6 +263,8 @@ describe("reset", () => {
     expect(admin.personas).toEqual([]);
     expect(admin.fase).toBe("lobby");
     expect(admin.config.duracionRondaSeg).toBe(45);
+    expect(admin.ronda).toBeNull();
+    expect(admin.ultimaRonda).toBeNull();
     expect(p.estado.inversiones).toEqual({});
     expect(p.estado.recapPublicado).toBe(false);
     expect(p.vistaRecap()).toEqual(nuevaPartida().vistaRecap());

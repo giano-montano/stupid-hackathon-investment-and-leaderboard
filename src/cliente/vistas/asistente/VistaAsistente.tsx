@@ -12,6 +12,7 @@ import { PantallaPitch } from "./pantallas/PantallaPitch";
 import { useCodigoPendiente } from "./codigoPendiente";
 import { PantallaNuestroProyecto } from "./pantallas/PantallaNuestroProyecto";
 import { useNuestroProyecto } from "./nuestroProyecto";
+import { TeaserRonda } from "./inversion/TeaserRonda";
 import "./asistente.css";
 
 export default function VistaAsistente() {
@@ -21,6 +22,8 @@ export default function VistaAsistente() {
   const proyecto = useNuestroProyecto(vista?.miProyecto?.finEvento ?? null);
   /** Id del pitch cuya tarjeta el asistente cerró para ver su equipo (vuelve sola con el siguiente pitch). */
   const [verPitchDe, setVerPitchDe] = useState<string | null>(null);
+  /** Equipo cuyo teaser de cierre (06) ya se descartó. */
+  const [teaserVisto, setTeaserVisto] = useState<string | null>(null);
 
   // Token guardado pero el servidor no lo reconoce (expulsado o reset): se olvida y se vuelve a entrar.
   useEffect(() => {
@@ -34,8 +37,12 @@ export default function VistaAsistente() {
 
   // Pitch en curso (04): se muestra la tarjeta salvo que el asistente pida ver su equipo / unirse,
   // o que haya escaneado un QR de equipo sin tener uno (se une solo en PantallaSinEquipo).
+  // Abrir la ronda (06) vuelve a mostrar la tarjeta a quien tiene equipo, aunque la haya cerrado.
+  const clavePitch = vista.pitchActual
+    ? `${vista.pitchActual.id}${vista.ronda && vista.miEquipo ? ":ronda" : ""}`
+    : null;
   const verPitch =
-    vista.yo && vista.pitchActual && verPitchDe !== vista.pitchActual.id && !(codigoPendiente && !vista.miEquipo);
+    vista.yo && vista.pitchActual && verPitchDe !== clavePitch && !(codigoPendiente && !vista.miEquipo);
 
   let pantalla;
   if (!vista.yo) pantalla = <PantallaEntrar sesionCerrada={sesionCerrada} codigoEquipo={codigoPendiente} />;
@@ -46,8 +53,8 @@ export default function VistaAsistente() {
         vista={vista}
         yo={vista.yo}
         pitch={vista.pitchActual}
-        alVerEquipo={() => setVerPitchDe(vista.pitchActual?.id ?? null)}
-        alUnirme={() => setVerPitchDe(vista.pitchActual?.id ?? null)}
+        alVerEquipo={() => setVerPitchDe(clavePitch)}
+        alUnirme={() => setVerPitchDe(clavePitch)}
       />
     );
   else if (!vista.miEquipo)
@@ -79,8 +86,18 @@ export default function VistaAsistente() {
       <IndicadorConexion estado={estadoSocket} />
       {vista.yo && vista.pitchActual && !verPitch && (
         <button className="asistente__volver-pitch" type="button" onClick={() => setVerPitchDe(null)}>
-          🎤 Pitcheando: <strong>{vista.pitchActual.nombre}</strong> · Ver pitch
+          {vista.ronda ? "💸 Ronda abierta" : "🎤 Pitcheando"}: <strong>{vista.pitchActual.nombre}</strong> ·{" "}
+          {vista.ronda ? "Invertir" : "Ver pitch"}
         </button>
+      )}
+      {vista.yo && !vista.pitchActual && vista.ultimaRonda && teaserVisto !== vista.ultimaRonda.equipoId && (
+        <div className="asistente-inv__teaser-envoltorio">
+          <TeaserRonda
+            teaser={vista.ultimaRonda}
+            esMiEquipo={vista.miEquipo?.id === vista.ultimaRonda.equipoId}
+            alCerrar={() => setTeaserVisto(vista.ultimaRonda?.equipoId ?? null)}
+          />
+        </div>
       )}
       {pantalla}
     </div>
