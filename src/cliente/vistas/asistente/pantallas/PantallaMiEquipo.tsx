@@ -6,6 +6,7 @@ import { Avatar } from "../../../componentes/Avatar";
 import { QR } from "../../../componentes/QR";
 import { urlUnirse } from "../codigoPendiente";
 import type { VistaAsistente, Yo } from "../tipos";
+import { AccesoNuestroProyecto } from "./PantallaNuestroProyecto";
 
 const NOMBRE_EQUIPO_MAX = 32;
 const PROYECTO_MAX = 48;
@@ -112,6 +113,8 @@ export function PantallaMiEquipo({
           )}
         </motion.div>
       )}
+
+      <AccesoNuestroProyecto />
 
       <div className="asistente__tarjeta">
         <p className="asistente__etiqueta">Código para unirse</p>

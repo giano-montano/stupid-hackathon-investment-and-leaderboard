@@ -1,0 +1,57 @@
+/* "Nuestro proyecto" (ticket 09). Clases con prefijo proyecto__ dentro de la vista asistente. */
+
+.asistente__acceso-proyecto {
+  background: var(--indigo);
+}
+
+.proyecto__datos {
+  text-align: left;
+}
+
+.proyecto__descripcion {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+.proyecto__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.proyecto__links li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 40px;
+  font-weight: 700;
+}
+.proyecto__links a {
+  color: var(--indigo);
+  overflow-wrap: anywhere;
+}
+.proyecto__falta {
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.proyecto__formulario {
+  text-align: left;
+}
+.proyecto__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.proyecto__contador {
+  float: right;
+  color: var(--texto-suave);
+  font-weight: 500;
+}

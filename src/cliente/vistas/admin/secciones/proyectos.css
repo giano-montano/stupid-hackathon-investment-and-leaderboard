@@ -1,0 +1,32 @@
+/* Sección "Proyectos" del admin (ticket 09). */
+.admin__proyectos {
+  margin-top: 1.5rem;
+}
+.admin__proyecto {
+  border-bottom: 1px solid #eceaf5;
+  padding-bottom: 0.25rem;
+}
+.admin__proyecto:last-child {
+  border-bottom: 0;
+}
+.admin__proyecto .admin__persona {
+  border-bottom: 0;
+}
+.admin__proyecto .admin__acciones a {
+  color: var(--indigo);
+  font-weight: 600;
+}
+.admin__proyecto-desc {
+  margin: 0 0 0.5rem;
+  font-style: italic;
+}
+.admin__proyecto-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem;
+  padding: 0.25rem 0 0.75rem;
+}
+.admin__proyecto-form .error-texto,
+.admin__proyecto-form .admin__fila {
+  grid-column: 1 / -1;
+}
