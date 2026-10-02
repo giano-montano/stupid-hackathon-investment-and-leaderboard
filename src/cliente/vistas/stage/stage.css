@@ -257,3 +257,24 @@
 .stage__slot-inversion:empty {
   display: none;
 }
+
+/* Sonido (11) */
+.sonido-stage {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--texto-claro);
+  background: rgb(26 22 56 / 0.7);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.sonido-stage:hover {
+  opacity: 1;
+}

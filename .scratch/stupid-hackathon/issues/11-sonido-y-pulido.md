@@ -10,11 +10,11 @@ Tiene un botón para silenciar. Además, toda la app se ve y se siente pulida en
 
 **Blocked by:** 05 — Reacciones y overlay; 06 — Ronda de inversión; 08 — Revelado
 
-**Status:** ready-for-agent
+**Status:** done (falta la revisión de copy completa, idealmente durante el ensayo con celulares)
 
-- [ ] Sonidos empaquetados como assets propios (generados con Web Audio o archivos libres de derechos dentro del repo, sin CDN). Solo suenan en `/stage` y requieren un clic inicial para desbloquear el audio del navegador.
-- [ ] Toggle para silenciar en `/stage`, recordado en localStorage.
-- [ ] Indicador de "reconectando…" en todas las vistas cuando el WebSocket se cae.
-- [ ] Revisión mobile en 360 px de ancho: sin scroll horizontal, botones de al menos 44 px y el slider usable con el pulgar.
+- [x] Sonidos empaquetados como assets propios (generados con Web Audio o archivos libres de derechos dentro del repo, sin CDN). Solo suenan en `/stage` y requieren un clic inicial para desbloquear el audio del navegador.
+- [x] Toggle para silenciar en `/stage`, recordado en localStorage.
+- [x] Indicador de "reconectando…" en todas las vistas cuando el WebSocket se cae.
+- [x] Revisión mobile en 360 px de ancho: sin scroll horizontal, botones de al menos 44 px y el slider usable con el pulgar.
 - [ ] Revisión de copy en español en todas las vistas.
-- [ ] Verificar con `npm run build` sin warnings relevantes y con el tamaño del bundle razonable.
+- [x] Verificar con `npm run build` sin warnings relevantes y con el tamaño del bundle razonable.

@@ -56,7 +56,7 @@ export function MandoStage({ vista }: { vista: VistaStage }) {
     return (
       <div className="mando mando--destacado">
         {error && <span className="mando__error">{error}</span>}
-        <button className="mando__boton" onClick={revelar} disabled={enviando}>
+        <button className="mando__boton" onClick={(e) => { e.currentTarget.blur(); void revelar(); }} disabled={enviando}>
           🏆 Revelar
         </button>
       </div>
@@ -68,7 +68,14 @@ export function MandoStage({ vista }: { vista: VistaStage }) {
       <div className="mando">
         {error && <span className="mando__error">{error}</span>}
         <span className="mando__ayuda">Espacio / → para avanzar</span>
-        <button className="mando__boton" onClick={() => ejecutar({ tipo: "siguientePaso" })} disabled={enviando}>
+        <button
+          className="mando__boton"
+          onClick={(e) => {
+            e.currentTarget.blur();
+            void ejecutar({ tipo: "siguientePaso" });
+          }}
+          disabled={enviando}
+        >
           ▶
         </button>
       </div>
