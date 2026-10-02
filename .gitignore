@@ -6,3 +6,6 @@ dist/
 !.dev.vars.example
 *.tsbuildinfo
 .vite/
+
+# worktrees de agentes
+.claude/worktrees/
