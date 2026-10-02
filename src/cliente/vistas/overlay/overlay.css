@@ -52,6 +52,18 @@ body.overlay-pip .overlay {
   min-width: 0;
   flex: 1;
   line-height: 1.15;
+  animation: overlay-entra 0.3s ease-out both;
+}
+
+@keyframes overlay-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .overlay__etiqueta {

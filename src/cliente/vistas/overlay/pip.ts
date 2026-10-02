@@ -14,7 +14,11 @@ export function soportaPip(): boolean {
   return typeof api()?.requestWindow === "function";
 }
 
-/** Copia las hojas de estilo de la pestaña a la ventana PiP (reglas inline o <link> si son de otro origen). */
+/**
+ * Copia las hojas de estilo de la pestaña a la ventana PiP (reglas inline o <link> si son de otro origen).
+ * `cssText` de cada regla incluye los @keyframes y @media, así que las animaciones CSS llegan al PiP.
+ * Es una copia al abrir: el CSS del overlay ya está cargado (import estático en ContenidoOverlay).
+ */
 function copiarEstilos(destino: Document): void {
   for (const hoja of Array.from(document.styleSheets)) {
     try {

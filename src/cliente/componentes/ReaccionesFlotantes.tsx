@@ -3,10 +3,12 @@
 // emojis desde abajo. Rendimiento: nunca hay más de `max` emojis en pantalla (se descartan los
 // más viejos) y cada lote se convierte en pocas partículas (un "×N" si el lote es grande).
 //
-// Se anima solo `opacity` y `transform` (Motion los delega a WAAPI): sigue fluido dentro de la
-// ventana PiP aunque la pestaña que la abrió quede tapada por el PPT.
-import { motion } from "motion/react";
-import { useCallback, useState } from "react";
+// Animación con CSS @keyframes (reacciones-flotantes.css), NO con Motion: en el proyector la
+// pestaña que abre el PiP queda tapada por el PPT y Chrome deja de correr su requestAnimationFrame.
+// Las animaciones CSS corren en el documento del PiP sin depender de esa pestaña. Cada emoji se
+// desmonta con un setTimeout igual a su duración (y la animación termina con opacity 0 por si el
+// timer llega tarde).
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Emoji, EventoPayload } from "../../protocolo";
 import { useEventos } from "../conexion/hooks";
 import "./reacciones-flotantes.css";
@@ -16,9 +18,9 @@ interface Particula {
   emoji: Emoji;
   /** Posición horizontal (0-100 %). */
   x: number;
-  /** Deriva horizontal en px durante la subida. */
+  /** Amplitud del zigzag horizontal en px. */
   deriva: number;
-  duracion: number;
+  duracionMs: number;
   escala: number;
   /** Lotes grandes: una sola partícula muestra "×N". */
   etiqueta?: string;
@@ -27,7 +29,6 @@ interface Particula {
 
 /** Partículas por emoji y lote antes de resumir con "×N". */
 const MAX_POR_EMOJI_Y_LOTE = 3;
-const VIDA_MAX_MS = 5000;
 
 let siguienteId = 1;
 
@@ -44,6 +45,15 @@ export function ReaccionesFlotantes({
   equipoId?: string | null;
 }) {
   const [particulas, setParticulas] = useState<Particula[]>([]);
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+
+  useEffect(() => {
+    const pendientes = timers.current;
+    return () => {
+      for (const t of pendientes) clearTimeout(t);
+      pendientes.clear();
+    };
+  }, []);
 
   useEventos("stage", (ev: EventoPayload) => {
     if (ev.tipo === "eventoReseteado") {
@@ -52,7 +62,7 @@ export function ReaccionesFlotantes({
     }
     if (ev.tipo !== "reacciones") return;
     if (equipoId && ev.equipoId !== equipoId) return;
-    const ahora = performance.now();
+    const ahora = Date.now();
     const nuevas: Particula[] = [];
     for (const [emoji, n] of Object.entries(ev.conteos) as [Emoji, number][]) {
       const cuantas = Math.min(n, MAX_POR_EMOJI_Y_LOTE);
@@ -61,8 +71,8 @@ export function ReaccionesFlotantes({
           id: siguienteId++,
           emoji,
           x: 4 + Math.random() * 88,
-          deriva: (Math.random() - 0.5) * 80,
-          duracion: 2.2 + Math.random() * 1.2,
+          deriva: (10 + Math.random() * 20) * (Math.random() < 0.5 ? -1 : 1),
+          duracionMs: Math.round(2200 + Math.random() * 1200),
           escala: 0.8 + Math.random() * 0.6,
           etiqueta: i === 0 && n > MAX_POR_EMOJI_Y_LOTE ? `×${n}` : undefined,
           nacio: ahora,
@@ -70,40 +80,39 @@ export function ReaccionesFlotantes({
       }
     }
     if (nuevas.length === 0) return;
+
+    for (const p of nuevas) {
+      const t = setTimeout(() => {
+        timers.current.delete(t);
+        setParticulas((prev) => prev.filter((q) => q.id !== p.id));
+      }, p.duracionMs);
+      timers.current.add(t);
+    }
     setParticulas((prev) => {
-      // Poda por edad (por si alguna animación no avisó al terminar) y tope de simultáneos.
-      const vivas = prev.filter((p) => ahora - p.nacio < VIDA_MAX_MS);
+      // Poda por edad (por si algún timer se atrasó) y tope de simultáneos.
+      const vivas = prev.filter((p) => ahora - p.nacio < p.duracionMs);
       return [...vivas, ...nuevas].slice(-max);
     });
   });
 
-  const quitar = useCallback((id: number) => {
-    setParticulas((prev) => prev.filter((p) => p.id !== id));
-  }, []);
-
   return (
     <div className="reacciones-flotantes" aria-hidden="true" style={{ fontSize: tamano }}>
       {particulas.map((p) => (
-        <motion.span
+        <span
           key={p.id}
           className="reacciones-flotantes__emoji"
-          style={{ left: `${p.x}%` }}
-          initial={{ opacity: 0, transform: `translate(0px, 0cqh) scale(${p.escala * 0.4})` }}
-          animate={{
-            opacity: [0, 1, 1, 0],
-            transform: [
-              `translate(0px, 0cqh) scale(${p.escala * 0.4})`,
-              `translate(${p.deriva * 0.3}px, -25cqh) scale(${p.escala * 1.15})`,
-              `translate(${p.deriva * 0.7}px, -70cqh) scale(${p.escala})`,
-              `translate(${p.deriva}px, -105cqh) scale(${p.escala * 0.9})`,
-            ],
-          }}
-          transition={{ duration: p.duracion, ease: "easeOut", times: [0, 0.15, 0.7, 1] }}
-          onAnimationComplete={() => quitar(p.id)}
+          style={
+            {
+              left: `${p.x}%`,
+              "--deriva": `${p.deriva}px`,
+              "--escala": p.escala,
+              animationDuration: `${p.duracionMs}ms`,
+            } as CSSProperties
+          }
         >
           {p.emoji}
           {p.etiqueta && <small className="reacciones-flotantes__etiqueta">{p.etiqueta}</small>}
-        </motion.span>
+        </span>
       ))}
     </div>
   );

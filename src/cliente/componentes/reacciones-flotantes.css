@@ -1,4 +1,6 @@
-/* Capa de reacciones flotando (ticket 05): cubre a su contenedor posicionado, sin capturar clics. */
+/* Capa de reacciones flotando (ticket 05): cubre a su contenedor posicionado, sin capturar clics.
+   Animación 100 % CSS (ver ReaccionesFlotantes.tsx): sigue corriendo en la ventana PiP aunque la
+   pestaña que la abrió esté tapada. Estas reglas (incluidos los @keyframes) se copian al PiP. */
 .reacciones-flotantes {
   position: absolute;
   inset: 0;
@@ -10,14 +12,21 @@
 }
 
 .reacciones-flotantes__emoji {
+  --deriva: 20px;
+  --escala: 1;
   position: absolute;
   bottom: 0;
   display: inline-flex;
   align-items: baseline;
   gap: 0.1em;
   line-height: 1;
+  opacity: 0;
   will-change: transform, opacity;
   filter: drop-shadow(0 4px 12px rgb(0 0 0 / 0.45));
+  animation-name: reaccion-sube;
+  animation-duration: 2.8s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
 
 .reacciones-flotantes__etiqueta {
@@ -25,4 +34,48 @@
   font-weight: 900;
   color: var(--verde-acento);
   font-family: var(--fuente);
+}
+
+/* Subir, zigzag leve (±deriva) y desvanecer al final. */
+@keyframes reaccion-sube {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(calc(var(--escala) * 0.4));
+  }
+  12% {
+    opacity: 1;
+    transform: translate(calc(var(--deriva) * 0.6), -14cqh) scale(calc(var(--escala) * 1.15));
+  }
+  35% {
+    transform: translate(calc(var(--deriva) * -1), -38cqh) scale(var(--escala));
+  }
+  60% {
+    opacity: 1;
+    transform: translate(var(--deriva), -64cqh) scale(var(--escala));
+  }
+  85% {
+    transform: translate(calc(var(--deriva) * -0.6), -90cqh) scale(calc(var(--escala) * 0.95));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, -110cqh) scale(calc(var(--escala) * 0.9));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes reaccion-sube {
+    0% {
+      opacity: 0;
+      transform: translateY(-30cqh);
+    }
+    20%,
+    70% {
+      opacity: 1;
+      transform: translateY(-40cqh);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-50cqh);
+    }
+  }
 }
