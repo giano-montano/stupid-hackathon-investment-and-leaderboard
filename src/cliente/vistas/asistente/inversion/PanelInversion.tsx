@@ -143,6 +143,8 @@ function Inversor({ ronda, cerrada }: { ronda: Ronda; cerrada: boolean }) {
         ALL IN 🚀
       </button>
 
+      <ToggleGolden cerrada={cerrada} monto={borrador} />
+
       <AnimatePresence mode="wait">
         <motion.p
           key={cerrada ? "cerrada" : sincronizado ? `ok${confirmado}` : "estado"}
@@ -159,6 +161,52 @@ function Inversor({ ronda, cerrada }: { ronda: Ronda; cerrada: boolean }) {
           )}
         </motion.p>
       </AnimatePresence>
+    </div>
+  );
+}
+
+/** Golden Ticket (07): "disponible / activo en esta ronda / usado en [equipo]". */
+function ToggleGolden({ cerrada, monto }: { cerrada: boolean; monto: number }) {
+  const { vista, enviar } = useConexion("asistente");
+  const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const golden = vista?.golden;
+  if (!golden) return null;
+
+  async function alternar(activar: boolean) {
+    setEnviando(true);
+    setError(null);
+    const r = await enviar({ tipo: "golden", activar });
+    setEnviando(false);
+    if (!r.ok) setError(r.mensaje);
+  }
+
+  if (golden.estado === "usado") {
+    return (
+      <p className="asistente-inv__golden asistente-inv__golden--usado">
+        🎟️ Golden Ticket usado{golden.equipoNombre ? ` en ${golden.equipoNombre}` : ""}
+      </p>
+    );
+  }
+
+  const activo = golden.estado === "activo";
+  return (
+    <div className={`asistente-inv__golden${activo ? " asistente-inv__golden--activo" : ""}`}>
+      <button
+        type="button"
+        className="asistente-inv__golden-boton"
+        disabled={cerrada || enviando}
+        aria-pressed={activo}
+        onClick={() => alternar(!activo)}
+      >
+        {activo ? "🎟️ GOLDEN ACTIVO · x2" : "🎟️ Usar mi Golden Ticket (x2)"}
+      </button>
+      <span className="asistente-inv__golden-ayuda">
+        {activo
+          ? `Cuenta como ${formatoMonto(monto * 2)}. Toca para quitarlo.`
+          : "Solo tienes uno en toda la noche. Duplica tu inversión en esta ronda."}
+      </span>
+      {error && <span className="error-texto">{error}</span>}
     </div>
   );
 }

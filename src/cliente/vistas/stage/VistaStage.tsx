@@ -8,6 +8,7 @@ import { PantallaLobby } from "./pantallas/PantallaLobby";
 import { PantallaPitch } from "./pantallas/PantallaPitch";
 import { PantallaRevelado } from "./pantallas/PantallaRevelado";
 import { MandoStage } from "./MandoStage";
+import { AnunciosGolden } from "../../componentes/AnunciosGolden";
 import { leerTokenAdmin } from "../../conexion/sesion";
 import "./stage.css";
 
@@ -40,6 +41,7 @@ export default function VistaStage() {
     <div className="stage">
       <IndicadorConexion estado={estadoSocket} />
       {pantalla}
+      <AnunciosGolden />
       {/* Solo la laptop con sesión de admin controla el revelado desde aquí. */}
       {tieneAdmin && <MandoStage vista={vista} />}
     </div>

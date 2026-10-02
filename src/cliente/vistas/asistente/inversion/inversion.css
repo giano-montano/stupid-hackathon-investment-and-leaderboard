@@ -138,3 +138,47 @@
   margin: 0 auto;
   padding: max(1rem, env(safe-area-inset-top)) 1.25rem 0;
 }
+
+/* Golden Ticket (07) */
+.asistente-inv__golden {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+.asistente-inv__golden-boton {
+  min-height: var(--tactil-min);
+  border: 2px dashed #c9971c;
+  border-radius: var(--radio);
+  background: rgb(245 197 66 / 0.12);
+  color: #8a6408;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.asistente-inv__golden-boton:disabled {
+  opacity: 0.5;
+}
+.asistente-inv__golden--activo .asistente-inv__golden-boton {
+  border-style: solid;
+  background: linear-gradient(135deg, #f5c542, #ffdf7e, #e0a91e);
+  color: #3b2a00;
+  box-shadow: 0 0 22px rgb(245 197 66 / 0.6);
+  animation: golden-brillo 1.6s ease-in-out infinite;
+}
+.asistente-inv__golden-ayuda {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+.asistente-inv__golden--usado {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+@keyframes golden-brillo {
+  50% {
+    box-shadow: 0 0 34px rgb(245 197 66 / 0.9);
+  }
+}

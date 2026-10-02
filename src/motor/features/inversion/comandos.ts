@@ -7,6 +7,7 @@ import { EXTENSION_SEG, MONTO_MAX } from "../../../protocolo/inversion";
 import type { Estado, Evento, HandlersDe } from "../../tipos";
 import { esRechazo, exigirAdmin, exigirAsistente, rechazar } from "../../util";
 import type { Equipo } from "../equipos/estado";
+import { consumirGolden } from "../golden/comandos";
 import { claveInversion, equipoInvirtiendo, motivoNoInvierte, teaserDe } from "./reglas";
 
 function sinRonda() {
@@ -18,7 +19,7 @@ function cerrar(e: Estado, equipo: Equipo): { eventos: Evento[] } {
   equipo.estado = "cerrado";
   equipo.deadline = null;
   e.ultimaRondaId = equipo.id;
-  // Ticket 07: aquí se consume el Golden Ticket de quienes lo tenían activo en esta ronda.
+  consumirGolden(e, equipo);
   const payload = { tipo: "rondaCerrada", ...teaserDe(e, equipo) } as const;
   return {
     eventos: [

@@ -44,8 +44,8 @@ export function teaserDe(e: Estado, equipo: Equipo): TeaserRonda {
     nombre: equipo.nombre,
     proyecto: equipo.proyecto,
     inversores: invs.filter((inv) => inv.monto > 0).length,
-    // Ticket 07: ajustar si el Golden se cuenta distinto (p. ej. solo con monto > 0).
-    goldenTickets: invs.filter((inv) => inv.golden).length,
+    // Un Golden con monto 0 no duplica nada (y no se consume): no cuenta.
+    goldenTickets: invs.filter((inv) => inv.golden && inv.monto > 0).length,
   };
 }
 

@@ -4,10 +4,13 @@
 
 **Blocked by:** 06 — Ronda de inversión
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Comando `golden(activar|quitar)` según `spec.md`. Con tests para: duplica el monto efectivo, se puede quitar antes del cierre, se consume al cerrar y un segundo uso en otra ronda devuelve error.
-- [ ] La función de totales usa el monto efectivo (monto × 2 si tiene golden). Coordinar con el ranking del ticket 08 usando una **única función de monto efectivo** en el motor.
-- [ ] El anuncio se difunde al stage y al overlay cuando se activa. Decisión: anunciar al activar, no al cerrar, para generar bulla en vivo; si lo quita, no se anuncia nada más.
-- [ ] El teaser de cierre incluye el conteo de Golden Tickets usados.
-- [ ] UI móvil: toggle llamativo con el estado "disponible / activo en esta ronda / usado en [equipo]".
+- [x] Comando `golden(activar|quitar)` según `spec.md`. Con tests para: duplica el monto efectivo, se puede quitar antes del cierre, se consume al cerrar y un segundo uso en otra ronda devuelve error.
+- [x] La función de totales usa el monto efectivo (monto × 2 si tiene golden). Coordinar con el ranking del ticket 08 usando una **única función de monto efectivo** en el motor.
+- [x] El anuncio se difunde al stage y al overlay cuando se activa. Decisión: anunciar al activar, no al cerrar, para generar bulla en vivo; si lo quita, no se anuncia nada más.
+- [x] El teaser de cierre incluye el conteo de Golden Tickets usados.
+- [x] UI móvil: toggle llamativo con el estado "disponible / activo en esta ronda / usado en [equipo]".
+
+
+Nota de implementación: un Golden activo con monto 0 al cierre no se consume ni cuenta en el teaser (no duplica nada).

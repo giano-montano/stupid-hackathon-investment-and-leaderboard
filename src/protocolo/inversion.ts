@@ -28,7 +28,7 @@ export interface TeaserRonda {
   proyecto: string;
   /** Inversores con monto > 0. */
   inversores: number;
-  /** Golden Tickets usados en la ronda (ticket 07; hoy 0). */
+  /** Golden Tickets activos con monto > 0 en la ronda (ticket 07). */
   goldenTickets: number;
 }
 
