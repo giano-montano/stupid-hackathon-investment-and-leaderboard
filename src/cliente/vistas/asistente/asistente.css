@@ -1,0 +1,44 @@
+.asistente {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 20% 0%, rgb(117 228 111 / 0.25), transparent 50%),
+    radial-gradient(circle at 100% 100%, rgb(63 55 151 / 0.18), transparent 55%),
+    var(--fondo-claro);
+}
+
+.asistente__pantalla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: max(2.5rem, env(safe-area-inset-top)) 1.25rem 2rem;
+  text-align: center;
+}
+
+.asistente__pantalla .boton,
+.asistente__pantalla .campo {
+  width: 100%;
+}
+
+.asistente__titulo {
+  margin: 0.25rem 0 0;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--indigo);
+}
+
+.asistente__subtitulo {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.asistente__aviso {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radio);
+  background: rgb(63 55 151 / 0.1);
+  color: var(--indigo);
+  font-weight: 600;
+}

@@ -1,0 +1,23 @@
+/* Tokens de marca DSC PUCP. Úsalos siempre vía var(--...). */
+:root {
+  --verde: #67c462;        /* principal */
+  --verde-acento: #75e46f; /* acento */
+  --verde-oscuro: #41bc3a; /* oscuro */
+  --indigo: #3f3797;       /* índigo PUCP */
+
+  --fondo-claro: #f6f7fb;
+  --fondo-oscuro: #0d0b1f;
+  --superficie: #ffffff;
+  --superficie-oscura: #1a1638;
+  --texto: #1b1830;
+  --texto-suave: #5d5a75;
+  --texto-claro: #f4f3ff;
+  --peligro: #e5484d;
+  --dorado: #f5c542;
+
+  --radio: 16px;
+  --radio-grande: 24px;
+  --sombra: 0 6px 24px rgb(27 24 48 / 0.12);
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tactil-min: 48px;
+}

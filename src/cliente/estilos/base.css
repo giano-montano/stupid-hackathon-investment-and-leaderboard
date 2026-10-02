@@ -1,0 +1,83 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--fuente);
+  color: var(--texto);
+  background: var(--fondo-claro);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Botón principal grande (mobile-first). */
+.boton {
+  min-height: var(--tactil-min);
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--verde);
+  color: #0b2a09;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+.boton:hover {
+  background: var(--verde-acento);
+}
+.boton:active {
+  transform: scale(0.97);
+}
+.boton:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.boton--secundario {
+  background: var(--indigo);
+  color: var(--texto-claro);
+}
+.boton--secundario:hover {
+  background: #4d44b3;
+}
+
+.campo {
+  width: 100%;
+  min-height: var(--tactil-min);
+  padding: 0.8rem 1rem;
+  border: 2px solid #d9d7ea;
+  border-radius: var(--radio);
+  background: var(--superficie);
+  font-size: 1.2rem;
+  outline: none;
+}
+.campo:focus {
+  border-color: var(--verde-oscuro);
+}
+
+.error-texto {
+  color: var(--peligro);
+  font-weight: 600;
+}
+
+.centrado {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem;
+  text-align: center;
+}
