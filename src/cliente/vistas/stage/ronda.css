@@ -4,13 +4,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: 0.75rem;
+  margin-top: clamp(0.5rem, 2vh, 2rem);
 }
 
 .stage-ronda__texto {
   margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.4rem, min(3vw, 4.5vh), 2.5rem);
   font-weight: 700;
   color: var(--texto-claro);
 }
@@ -36,7 +36,12 @@
 }
 .stage-ronda__teaser-texto {
   margin: 0.5rem 0 0;
-  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-size: clamp(2.25rem, min(6vw, 9vh), 5.5rem);
   font-weight: 900;
   line-height: 1.05;
+}
+.stage-ronda__teaser,
+.stage-ronda__teaser-etiqueta {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }

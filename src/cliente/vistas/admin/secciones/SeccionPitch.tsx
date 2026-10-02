@@ -15,6 +15,8 @@ export function SeccionPitch({ vista }: { vista: VistaAdmin }) {
   const siguiente = vista.equipos.find((e) => e.id === vista.siguienteEquipoId) ?? null;
   const total = vista.equipos.length;
   const hechos = vista.equipos.filter((e) => e.estado === "cerrado").length;
+  /** Tras iniciar el revelado ya no se puede pitchear (el motor lo rechaza): no ofrecer el botón. */
+  const revelando = vista.fase === "revelando" || vista.fase === "revelado";
 
   async function ejecutar(cmd: Parameters<typeof enviar>[0]) {
     setEnviando(true);
@@ -69,7 +71,7 @@ export function SeccionPitch({ vista }: { vista: VistaAdmin }) {
             )}
           </div>
         </div>
-      ) : siguiente ? (
+      ) : siguiente && !revelando ? (
         <div className="admin__pitch-actual">
           <ResumenUltimaRonda vista={vista} />
           <p className="admin__etiqueta">Siguiente</p>
@@ -80,9 +82,16 @@ export function SeccionPitch({ vista }: { vista: VistaAdmin }) {
           </button>
         </div>
       ) : (
-        <p className="admin__suave">
-          {total === 0 ? "Aún no hay equipos." : "Todos los equipos ya pitchearon. 🎉"}
-        </p>
+        <>
+          {revelando && <ResumenUltimaRonda vista={vista} />}
+          <p className="admin__suave">
+            {revelando
+              ? "Los pitches terminaron: ya empezó el revelado. 🏆"
+              : total === 0
+                ? "Aún no hay equipos."
+                : "Todos los equipos ya pitchearon. 🎉"}
+          </p>
+        </>
       )}
       {error && <p className="error-texto">{error}</p>}
     </section>

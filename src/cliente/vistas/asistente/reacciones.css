@@ -39,6 +39,22 @@
   -webkit-user-select: none;
 }
 
+/* Compacta durante la ronda: debajo del panel de inversión, sin título. */
+.asistente__slot-reacciones--compacto .reacciones {
+  padding: 0.6rem;
+}
+.asistente__slot-reacciones--compacto .reacciones__titulo {
+  display: none;
+}
+.asistente__slot-reacciones--compacto .reacciones__grilla {
+  gap: 0.4rem;
+}
+.asistente__slot-reacciones--compacto .reacciones__boton {
+  aspect-ratio: auto;
+  min-height: 48px;
+  font-size: 1.6rem;
+}
+
 .reacciones__boton:disabled {
   opacity: 0.4;
 }

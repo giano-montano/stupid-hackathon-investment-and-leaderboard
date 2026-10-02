@@ -151,7 +151,7 @@ export function PantallaMiEquipo({
       {error && <p className="error-texto">{error}</p>}
 
       {vista.puedeCambiarEquipo ? (
-        <button className="boton boton--secundario" type="button" onClick={salir} disabled={enviando}>
+        <button className="asistente__enlace asistente__enlace--discreto" type="button" onClick={salir} disabled={enviando}>
           Salir del equipo
         </button>
       ) : (

@@ -45,7 +45,7 @@ export const comandos: HandlersDe<ComandoProyecto> = {
         if (!r.ok) {
           return rechazar(
             "link_invalido",
-            `El link ${NOMBRE_LINK[campo]} no es válido. Usa una URL que empiece con http:// o https://.`,
+            `El link ${NOMBRE_LINK[campo]} no parece una URL. Pégalo tal cual (ej. github.com/tu-usuario/repo), sin espacios.`,
           );
         }
         nuevos[campo] = r.link;

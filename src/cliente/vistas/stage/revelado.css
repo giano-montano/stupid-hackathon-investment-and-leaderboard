@@ -280,6 +280,62 @@
   white-space: pre;
 }
 
+/* ---------- Legibilidad a distancia ----------
+   Los tamaños escalan con el lado menor de la pantalla (min(vw, vh)): ~1.5× en 1920×1080 respecto
+   de los valores fijos de arriba, sin desbordar en 1366×768. */
+.revelado__lista-envoltorio {
+  width: min(1500px, 100%);
+}
+.revelado__fila {
+  grid-template-columns: clamp(4.5rem, 7vw, 8rem) 1fr auto;
+  padding: clamp(0.8rem, 1.6vh, 1.4rem) clamp(1.25rem, 2vw, 2.25rem);
+}
+.revelado__pos {
+  font-size: clamp(2.4rem, min(3.6vw, 6.4vh), 4.2rem);
+}
+.revelado__nombres strong {
+  font-size: clamp(1.8rem, min(2.7vw, 4.8vh), 3.2rem);
+  overflow-wrap: anywhere;
+}
+.revelado__nombres span {
+  font-size: clamp(1.1rem, min(1.5vw, 2.7vh), 1.75rem);
+  overflow-wrap: anywhere;
+}
+.revelado__barra-fondo {
+  height: clamp(18px, 2.4vh, 28px);
+}
+.revelado__monto {
+  font-size: clamp(2rem, min(3vw, 5.3vh), 3.6rem);
+}
+.revelado__monto small {
+  font-size: clamp(0.95rem, min(1.3vw, 2.3vh), 1.5rem);
+}
+.revelado__pista {
+  font-size: clamp(1.2rem, min(1.6vw, 2.8vh), 1.9rem);
+}
+.revelado__podio-envoltorio {
+  width: min(1500px, 100%);
+}
+.revelado__columna {
+  max-width: 440px;
+}
+.revelado__columna-equipo strong {
+  font-size: clamp(1.7rem, min(2.5vw, 4.4vh), 3rem);
+  overflow-wrap: anywhere;
+}
+.revelado__columna-equipo span {
+  font-size: clamp(1rem, min(1.4vw, 2.5vh), 1.6rem);
+  overflow-wrap: anywhere;
+}
+.revelado__columna-monto {
+  font-size: clamp(1.6rem, min(2.5vw, 4.4vh), 3rem);
+}
+.revelado__ganador-proyecto,
+.revelado__ganador-equipo {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Mando del MC (solo si la laptop tiene sesión de admin) ---------- */
 .mando {
   position: fixed;

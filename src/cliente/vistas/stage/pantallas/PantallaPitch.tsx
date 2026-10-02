@@ -10,6 +10,7 @@ import { RondaEnCurso, TeaserCierre } from "./RondaStage";
 export function PantallaPitch({ vista }: { vista: VistaStage }) {
   const actual = vista.pitchActual;
   const { numero, total } = vista.progresoPitches;
+  const enRonda = Boolean(actual && vista.ronda && vista.ronda.equipoId === actual.id);
 
   return (
     <div className="stage__pitch">
@@ -24,7 +25,7 @@ export function PantallaPitch({ vista }: { vista: VistaStage }) {
         {actual ? (
           <motion.main
             key={actual.id}
-            className="stage__pitch-cuerpo"
+            className={`stage__pitch-cuerpo${enRonda ? " stage__pitch-cuerpo--ronda" : ""}`}
             initial={{ opacity: 0, scale: 0.85, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 1.05 }}
@@ -43,7 +44,7 @@ export function PantallaPitch({ vista }: { vista: VistaStage }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ delay: 0.25 + i * 0.08, type: "spring", stiffness: 260, damping: 16 }}
                 >
-                  <Avatar seed={m.id} size={88} titulo={m.nombre} />
+                  <Avatar seed={m.id} size={enRonda ? 56 : 88} titulo={m.nombre} />
                   <span>{m.nombre}</span>
                 </motion.li>
               ))}

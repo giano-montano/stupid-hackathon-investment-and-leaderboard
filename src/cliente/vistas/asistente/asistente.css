@@ -125,14 +125,21 @@
 }
 
 .asistente__enlace {
+  min-height: 44px;
   margin-top: 0.6rem;
-  padding: 0.4rem 0.6rem;
+  padding: 0.4rem 0.75rem;
   border: 0;
   background: none;
   color: var(--indigo);
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
+}
+
+.asistente__enlace--discreto {
+  margin-top: 0;
+  color: var(--texto-suave);
+  font-weight: 600;
 }
 
 .asistente__codigo {
@@ -244,6 +251,55 @@
 .asistente__slot-reacciones:empty,
 .asistente__slot-inversion:empty {
   display: none;
+}
+
+/* Ronda abierta (06): panel de inversión arriba; tarjeta del pitch y reacciones compactas. */
+.asistente__pantalla--ronda {
+  gap: 0.6rem;
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+.asistente__tarjeta-pitch--compacta {
+  padding: 0.5rem 1rem;
+  border-width: 2px;
+}
+.asistente__tarjeta-pitch--compacta .asistente__titulo {
+  margin: 0.1rem 0 0;
+  font-size: 1.35rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.asistente__tarjeta-pitch--compacta .asistente__proyecto {
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.asistente__tarjeta-pitch--compacta .asistente__etiqueta {
+  font-size: 0.7rem;
+}
+.asistente__mi-pitch--compacto {
+  padding: 0.5rem 1rem;
+  font-size: 1.15rem;
+}
+
+/* Nombres sin espacios (p. ej. "WWWW…") no deben ensanchar la página. */
+.asistente__yo {
+  max-width: 100%;
+  min-width: 0;
+}
+.asistente__yo span,
+.asistente__miembros li span,
+.asistente__etiqueta,
+.asistente__aviso,
+.asistente__subtitulo,
+.asistente__titulo {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.asistente__miembros li {
+  min-width: 0;
 }
 
 /* Revelado (08) */

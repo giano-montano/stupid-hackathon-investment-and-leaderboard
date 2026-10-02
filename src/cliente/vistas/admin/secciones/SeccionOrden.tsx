@@ -28,6 +28,7 @@ export function SeccionOrden({ vista }: { vista: VistaAdmin }) {
   const equipos = vista.equipos;
   const sinEquipo = vista.personas.filter((p) => !p.equipoId);
   const hayActivo = vista.pitchActualId !== null;
+  const revelando = vista.fase === "revelando" || vista.fase === "revelado";
 
   async function ejecutar(cmd: Parameters<typeof enviar>[0]) {
     setEnviando(true);
@@ -179,7 +180,7 @@ export function SeccionOrden({ vista }: { vista: VistaAdmin }) {
                   >
                     ↓
                   </button>
-                  {eq.estado === "pendiente" && !hayActivo && (
+                  {eq.estado === "pendiente" && !hayActivo && !revelando && (
                     <button
                       className={`admin__mini ${esSiguiente ? "admin__mini--principal" : ""}`}
                       onClick={() => iniciar(eq)}

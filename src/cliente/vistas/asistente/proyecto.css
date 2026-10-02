@@ -1,7 +1,14 @@
 /* "Nuestro proyecto" (ticket 09). Clases con prefijo proyecto__ dentro de la vista asistente. */
 
-.asistente__acceso-proyecto {
+.asistente__acceso-proyecto,
+.asistente__acceso-proyecto:hover {
   background: var(--indigo);
+  color: var(--texto-claro);
+}
+@media (hover: hover) {
+  .asistente__acceso-proyecto:hover {
+    background: #4d44b3;
+  }
 }
 
 .proyecto__datos {
@@ -28,10 +35,14 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 40px;
+  min-height: 44px;
   font-weight: 700;
 }
 .proyecto__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   color: var(--indigo);
   overflow-wrap: anywhere;
 }

@@ -91,6 +91,71 @@
   font-size: 1.1rem;
 }
 
+/* El QR escala con el alto de la pantalla (proyectores de 768 px). */
+.stage__qr svg {
+  width: min(360px, 42vh);
+  height: auto;
+}
+
+.stage__lobby-zona {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Con equipos: todo en una pantalla, sin scroll. QR + contador a la izquierda, equipos a la derecha. */
+.stage__lobby--con-equipos {
+  height: 100dvh;
+  padding: 1.5rem 3rem;
+  overflow: hidden;
+}
+.stage__lobby--con-equipos .stage__cabecera {
+  flex-shrink: 0;
+}
+.stage__lobby--con-equipos .stage__lobby-zona {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  margin-top: 1rem;
+}
+.stage__lobby--con-equipos .stage__lobby-cuerpo {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 0;
+}
+.stage__lobby--con-equipos .stage__qr svg {
+  width: min(300px, 36vh);
+}
+.stage__lobby--con-equipos .stage__qr {
+  gap: 0.5rem;
+}
+.stage__lobby--con-equipos .stage__contador-numero {
+  font-size: clamp(3.5rem, 13vh, 8rem);
+}
+.stage__lobby--con-equipos .stage__contador-etiqueta {
+  margin: 0.2rem 0;
+  font-size: clamp(1.1rem, 2.6vh, 1.75rem);
+}
+.stage__lobby--con-equipos .stage__equipos {
+  margin-top: 0;
+  min-height: 0;
+  overflow: hidden;
+  /* Si aun así no entran (muchísimos equipos), se desvanece abajo en vez de cortarse en seco. */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+  padding-bottom: 2.5rem;
+}
+.stage__lobby--con-equipos .stage__equipos-lista {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  align-items: start;
+  gap: 0.75rem;
+}
+.stage__lobby--con-equipos .stage__equipo {
+  padding: 0.75rem 0.9rem;
+}
+
 /* ---------- Equipos en el lobby (ticket 02) ---------- */
 
 .stage__equipos {
@@ -162,8 +227,17 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
+  max-width: 100%;
+  min-width: 0;
   font-size: 0.95rem;
   font-weight: 600;
+}
+.stage__equipo-miembros li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stage__equipo-cabecera {
+  min-width: 0;
 }
 
 /* ---------- Pitch actual (ticket 04) ---------- */
@@ -213,20 +287,38 @@
 }
 
 .stage__pitch-nombre {
+  max-width: 100%;
   margin: 0;
-  font-size: clamp(3.5rem, 9vw, 9rem);
+  /* Escala con el lado menor: 1366×768 y proyectores 4:3 no deben empujar el timer fuera. */
+  font-size: clamp(2.5rem, min(9vw, 13vh), 9rem);
   font-weight: 900;
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
   text-shadow: 0 0 60px rgb(103 196 98 / 0.35);
 }
 
 .stage__pitch-proyecto {
+  max-width: 100%;
   margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  font-size: clamp(1.25rem, min(3vw, 4.5vh), 2.75rem);
   opacity: 0.85;
   overflow-wrap: anywhere;
+}
+
+/* Ronda abierta: el nombre baja de tamaño para dejar sitio al timer y al contador. */
+.stage__pitch-cuerpo--ronda {
+  gap: 0.4rem;
+}
+.stage__pitch-cuerpo--ronda .stage__pitch-nombre {
+  font-size: clamp(2.25rem, min(6.5vw, 9.5vh), 7rem);
+}
+.stage__pitch-cuerpo--ronda .stage__pitch-miembros {
+  margin-top: 0.75rem;
+  gap: 0.75rem 1.75rem;
+}
+.stage__pitch-cuerpo--ronda .stage__pitch-miembros li {
+  font-size: 1.1rem;
 }
 
 .stage__pitch-miembros {

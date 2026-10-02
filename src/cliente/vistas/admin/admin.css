@@ -317,6 +317,7 @@
 }
 .admin__equipo-proyecto {
   font-size: 0.85rem;
+  overflow-wrap: anywhere;
 }
 .admin__codigo {
   font-family: ui-monospace, monospace;
@@ -394,4 +395,5 @@
   flex-direction: column;
   gap: 0.3rem;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }

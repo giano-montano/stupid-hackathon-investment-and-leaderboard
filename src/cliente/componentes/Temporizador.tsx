@@ -28,7 +28,8 @@ export function useRestanteMs(deadline: number | null | undefined, rol: Rol): nu
 const TAMANOS = {
   chico: { fontSize: "1.6rem", padding: "0.25rem 0.8rem" },
   mediano: { fontSize: "3rem", padding: "0.4rem 1.2rem" },
-  grande: { fontSize: "clamp(3rem, 8vw, 7rem)", padding: "0.4rem 1.6rem" },
+  // Escala con el lado menor: en un proyector de 1366×768 no debe empujar nada fuera de pantalla.
+  grande: { fontSize: "clamp(3rem, min(8vw, 12vh), 7rem)", padding: "0.3rem 1.6rem" },
 } as const;
 
 export function Temporizador({

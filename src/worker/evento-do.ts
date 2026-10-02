@@ -81,7 +81,7 @@ export class EventoDO extends DurableObject<Env> {
     if (url.pathname === "/api/recap") {
       // Sin publicar: 404 sin datos. Publicado: JSON con caché corta (se puede despublicar).
       const recap = vistaRecap(this.estado);
-      const cache = { "Cache-Control": "public, max-age=30" };
+      const cache = { "Cache-Control": "no-cache" };
       if (!recap.publicado) return Response.json({ publicado: false }, { status: 404, headers: { "Cache-Control": "no-store" } });
       return Response.json(recap, { headers: cache });
     }

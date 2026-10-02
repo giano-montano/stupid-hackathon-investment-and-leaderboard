@@ -147,7 +147,14 @@ body.overlay-pip .overlay {
 .overlay-lanzador__completo {
   align-self: stretch;
   flex: 1;
-  min-height: 120px;
+  /* Columna flex para que .overlay (height: 100%) ocupe todo el alto: sin esto medía 0 px. */
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
   border-radius: 12px;
   overflow: hidden;
+}
+.overlay-lanzador__completo > .overlay {
+  flex: 1;
+  min-height: 160px;
 }

@@ -42,8 +42,10 @@ export function SeccionRevelado({ vista }: { vista: VistaAdmin }) {
         <>
           <p className="admin__suave">
             {vista.equiposParaRevelar} {vista.equiposParaRevelar === 1 ? "equipo" : "equipos"} con ronda cerrada
-            {pendientes > 0 && ` · ${pendientes} sin pitchear`}. Abre /stage en el proyector: ahí el MC avanza con
-            espacio o flechas.
+            {pendientes > 0 && ` · ${pendientes} sin pitchear`}. Proyecta /stage desde <strong>este mismo navegador</strong>{" "}
+            (con tu sesión de admin): ahí el MC avanza con espacio o flechas
+            {pendientes > 0 ? " (con equipos pendientes, el «Revelar» solo está aquí)" : " y aparece «Revelar»"}. En
+            otro navegador /stage solo muestra, no controla.
           </p>
           <button
             className="boton admin__boton-grande"

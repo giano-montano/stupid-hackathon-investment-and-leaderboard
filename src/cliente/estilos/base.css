@@ -65,6 +65,11 @@ input {
   font-size: 1.2rem;
   outline: none;
 }
+.campo::placeholder {
+  color: #a9a7c2;
+  font-weight: 400;
+  opacity: 1;
+}
 .campo:focus {
   border-color: var(--verde-oscuro);
 }
