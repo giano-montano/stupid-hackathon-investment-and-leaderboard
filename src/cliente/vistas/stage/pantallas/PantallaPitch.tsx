@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Avatar } from "../../../componentes/Avatar";
 import { Logo } from "../../../componentes/Logo";
 import type { VistaStage } from "../tipos";
+import { RondaEnCurso, TeaserCierre } from "./RondaStage";
 
 export function PantallaPitch({ vista }: { vista: VistaStage }) {
   const actual = vista.pitchActual;
@@ -48,7 +49,9 @@ export function PantallaPitch({ vista }: { vista: VistaStage }) {
             </ul>
 
             {/* Hueco ticket 06: timer de la ronda (rojo en los últimos 10 s) y teaser de cierre. */}
-            <div className="stage__slot-inversion" data-slot="inversion" />
+            <div className="stage__slot-inversion" data-slot="inversion">
+              {vista.ronda && vista.ronda.equipoId === actual.id && <RondaEnCurso ronda={vista.ronda} />}
+            </div>
           </motion.main>
         ) : (
           <motion.main
@@ -58,6 +61,7 @@ export function PantallaPitch({ vista }: { vista: VistaStage }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
+            {vista.ultimaRonda && <TeaserCierre teaser={vista.ultimaRonda} />}
             {vista.siguientePitch ? (
               <>
                 <p className="stage__pitch-etiqueta">Prepárense… sigue</p>

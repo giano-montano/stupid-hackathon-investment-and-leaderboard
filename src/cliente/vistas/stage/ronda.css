@@ -1,0 +1,42 @@
+/* Ronda de inversión en el stage (ticket 06). */
+
+.stage-ronda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.stage-ronda__texto {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--texto-claro);
+}
+.stage-ronda__texto strong {
+  color: var(--verde-acento);
+}
+
+.stage-ronda__teaser {
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 3rem;
+  border-radius: var(--radio-grande);
+  background: var(--superficie-oscura);
+  border: 3px solid var(--indigo);
+  box-shadow: 0 0 60px rgb(63 55 151 / 0.6);
+}
+.stage-ronda__teaser-etiqueta {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--verde-acento);
+}
+.stage-ronda__teaser-texto {
+  margin: 0.5rem 0 0;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+}

@@ -1,9 +1,10 @@
 // Control del pitch (ticket 04): equipo pitcheando ahora y botón "Iniciar pitch" del siguiente.
-// Ticket 06: agregar aquí (o en su propia sección) abrir ronda, +15 s, cerrar y el contador X/Y.
+// Ronda de inversión (06): abrir, +15 s, cerrar y "X/Y invirtieron" viven en ControlRonda.tsx.
 import { useState } from "react";
 import { Avatar } from "../../../componentes/Avatar";
 import { useConexion } from "../../../conexion/hooks";
 import type { VistaAdmin } from "../tipos";
+import { ControlRonda, ResumenUltimaRonda } from "./ControlRonda";
 
 export function SeccionPitch({ vista }: { vista: VistaAdmin }) {
   const { enviar } = useConexion("admin");
@@ -59,7 +60,7 @@ export function SeccionPitch({ vista }: { vista: VistaAdmin }) {
               <Avatar key={m.id} seed={m.id} size={28} titulo={m.nombre} />
             ))}
           </div>
-          {/* Hueco del ticket 06: botón "Abrir inversión", +15 s, cerrar ronda y "X/Y invirtieron". */}
+          <ControlRonda vista={vista} />
           <div className="admin__fila">
             {actual.estado === "pitcheando" && (
               <button className="admin__mini" onClick={cancelar} disabled={enviando}>
@@ -70,6 +71,7 @@ export function SeccionPitch({ vista }: { vista: VistaAdmin }) {
         </div>
       ) : siguiente ? (
         <div className="admin__pitch-actual">
+          <ResumenUltimaRonda vista={vista} />
           <p className="admin__etiqueta">Siguiente</p>
           <p className="admin__pitch-nombre">{siguiente.nombre}</p>
           {siguiente.proyecto && <p className="admin__suave">{siguiente.proyecto}</p>}

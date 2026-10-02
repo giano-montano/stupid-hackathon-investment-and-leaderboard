@@ -366,3 +366,21 @@
   font-size: 1rem;
   color: var(--peligro);
 }
+
+/* ---------- Ronda de inversión (ticket 06) ---------- */
+.admin__ronda {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+.admin__ronda-estado {
+  justify-content: space-between;
+}
+.admin__ronda-contador {
+  font-size: 1.1rem;
+}
+.admin__ronda-contador strong {
+  font-size: 1.6rem;
+  color: var(--indigo);
+}
