@@ -189,3 +189,59 @@
 .asistente__cambio p {
   margin: 0 0 0.75rem;
 }
+
+/* ---------- Pitch (ticket 04) ---------- */
+
+.asistente__mi-pitch {
+  width: 100%;
+  padding: 1.1rem 1rem;
+  border-radius: var(--radio-grande);
+  background: linear-gradient(135deg, var(--verde), var(--verde-oscuro));
+  color: #0b2a09;
+  font-size: 1.6rem;
+  font-weight: 900;
+  box-shadow: 0 10px 30px rgb(65 188 58 / 0.4);
+}
+
+.asistente__tarjeta-pitch {
+  border: 3px solid var(--verde);
+}
+
+.asistente__avatares-pitch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.asistente__avatares-pitch li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  max-width: 5.5rem;
+  overflow-wrap: anywhere;
+}
+
+.asistente__volver-pitch {
+  display: block;
+  width: 100%;
+  min-height: var(--tactil-min);
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: var(--indigo);
+  color: var(--texto-claro);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Huecos para 05 (reacciones) y 06 (inversión): vacíos hasta que esos tickets los llenen. */
+.asistente__slot-reacciones:empty,
+.asistente__slot-inversion:empty {
+  display: none;
+}

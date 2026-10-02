@@ -164,3 +164,95 @@
   font-size: 0.95rem;
   font-weight: 600;
 }
+
+/* ---------- Pitch actual (ticket 04) ---------- */
+
+.stage__pitch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 2rem 4rem;
+}
+
+.stage__pitch-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stage__pitch-progreso {
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: var(--superficie-oscura);
+  border: 1px solid rgb(117 228 111 / 0.35);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--verde-acento);
+}
+
+.stage__pitch-cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.stage__pitch-etiqueta {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--verde-acento);
+}
+
+.stage__pitch-nombre {
+  margin: 0;
+  font-size: clamp(3.5rem, 9vw, 9rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 60px rgb(103 196 98 / 0.35);
+}
+
+.stage__pitch-proyecto {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.stage__pitch-miembros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 2.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage__pitch-miembros li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* Huecos de 05 (reacciones: capa absoluta sobre todo) y 06 (timer). */
+.stage__slot-reacciones {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stage__slot-inversion:empty {
+  display: none;
+}

@@ -1,0 +1,94 @@
+// Pitch en curso (ticket 04): tarjeta del equipo que pitchea y, para sus miembros, "Es tu pitch".
+// Huecos previstos: botonera de reacciones (05) e inversión (06), marcados abajo.
+import { AnimatePresence, motion } from "motion/react";
+import { Avatar } from "../../../componentes/Avatar";
+import type { VistaAsistente, Yo } from "../tipos";
+
+type PitchActual = NonNullable<VistaAsistente["pitchActual"]>;
+
+export function PantallaPitch({
+  vista,
+  yo,
+  pitch,
+  alVerEquipo,
+  alUnirme,
+}: {
+  vista: VistaAsistente;
+  yo: Yo;
+  pitch: PitchActual;
+  /** Volver a la pantalla de mi equipo (código/QR para quien llega tarde). */
+  alVerEquipo?: () => void;
+  /** Sin equipo: ir a unirse/crear. */
+  alUnirme?: () => void;
+}) {
+  const esMio = vista.esMiPitch;
+
+  return (
+    <div className="asistente__pantalla">
+      <div className="asistente__yo">
+        <Avatar seed={yo.id} size={36} titulo={yo.nombre} />
+        <span>{yo.nombre}</span>
+      </div>
+
+      <AnimatePresence mode="wait">
+        {esMio && (
+          <motion.div
+            key="mio"
+            className="asistente__mi-pitch"
+            initial={{ scale: 0.6, opacity: 0, rotate: -4 }}
+            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 260, damping: 14 }}
+          >
+            Es tu pitch, suerte 🗣️
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <motion.div
+        key={pitch.id}
+        className="asistente__tarjeta asistente__tarjeta-pitch"
+        initial={{ opacity: 0, y: 24, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 220, damping: 20 }}
+      >
+        <p className="asistente__etiqueta">
+          {pitch.estado === "invirtiendo" ? "Ronda de inversión 💸" : "Pitcheando ahora 🎤"}
+        </p>
+        <h1 className="asistente__titulo">{pitch.nombre}</h1>
+        <p className="asistente__proyecto">{pitch.proyecto ? `🛠️ ${pitch.proyecto}` : "Proyecto sin nombre"}</p>
+        <ul className="asistente__avatares-pitch">
+          {pitch.miembros.map((m) => (
+            <li key={m.id}>
+              <Avatar seed={m.id} size={44} titulo={m.nombre} />
+              <span>{m.nombre}</span>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+
+      {/* Hueco ticket 05: botonera de reacciones (también para el equipo que pitchea). */}
+      <div className="asistente__slot-reacciones" data-slot="reacciones" />
+
+      {/* Hueco ticket 06: inversión (slider + atajos + timer) cuando pitch.estado === "invirtiendo"
+          y no es mi equipo. Los miembros del equipo ven "no puedes invertir en tu propio equipo". */}
+      <div className="asistente__slot-inversion" data-slot="inversion" />
+
+      {!vista.miEquipo && (
+        <div className="asistente__tarjeta">
+          <p className="asistente__aviso">⚠️ Necesitas un equipo para poder invertir.</p>
+          {alUnirme && (
+            <button className="boton" type="button" onClick={alUnirme} style={{ marginTop: "0.75rem" }}>
+              Unirme a un equipo 🤝
+            </button>
+          )}
+        </div>
+      )}
+
+      {vista.miEquipo && alVerEquipo && (
+        <button className="asistente__enlace" type="button" onClick={alVerEquipo}>
+          Ver mi equipo ({vista.miEquipo.nombre})
+        </button>
+      )}
+    </div>
+  );
+}

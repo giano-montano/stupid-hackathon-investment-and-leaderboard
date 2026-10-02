@@ -217,3 +217,152 @@
 .admin__boton-peligro:hover {
   background: #c93a3f;
 }
+
+/* ---------- Orden y pitch (ticket 04) ---------- */
+
+.admin__ayuda {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+.admin__etiqueta {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--verde-oscuro);
+}
+.admin__seccion--pitch {
+  border: 2px solid rgb(103 196 98 / 0.45);
+}
+.admin__pitch-actual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.admin__pitch-actual p {
+  margin: 0;
+}
+.admin__pitch-nombre {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--indigo);
+  overflow-wrap: anywhere;
+}
+.admin__avatares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.admin__boton-grande {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.admin__equipos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.admin__equipo {
+  border: 1px solid #e3e1f0;
+  border-radius: 12px;
+  background: var(--superficie);
+  padding: 0.5rem 0.75rem;
+  cursor: grab;
+}
+.admin__equipo--arrastrando {
+  opacity: 0.4;
+}
+.admin__equipo--sobre {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 2px rgb(103 196 98 / 0.4);
+}
+.admin__equipo--pitcheando,
+.admin__equipo--invirtiendo {
+  background: rgb(117 228 111 / 0.12);
+  border-color: var(--verde);
+}
+.admin__equipo--cerrado {
+  opacity: 0.65;
+}
+.admin__equipo-fila {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.admin__asa {
+  color: #b9b6cc;
+  font-size: 1.1rem;
+}
+.admin__equipo-num {
+  min-width: 1.6rem;
+  font-weight: 900;
+  color: var(--indigo);
+  text-align: center;
+}
+.admin__equipo-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 10rem;
+}
+.admin__equipo-nombre {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.admin__equipo-proyecto {
+  font-size: 0.85rem;
+}
+.admin__codigo {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  letter-spacing: 0.1em;
+}
+.admin__estado {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #eceaf5;
+  color: var(--texto-suave);
+}
+.admin__estado--pitcheando,
+.admin__estado--invirtiendo {
+  background: var(--verde);
+  color: #0b2a09;
+}
+.admin__estado--cerrado {
+  background: var(--indigo);
+  color: var(--texto-claro);
+}
+.admin__mini--principal {
+  background: var(--verde);
+  border-color: var(--verde-oscuro);
+  color: #0b2a09;
+}
+.admin__equipo-detalle {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed #e3e1f0;
+  cursor: default;
+}
+.admin__campo {
+  flex: 1;
+  min-width: 10rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.95rem;
+}
+.admin__sin-equipo {
+  margin-top: 1rem;
+}
+.admin__sin-equipo h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  color: var(--peligro);
+}

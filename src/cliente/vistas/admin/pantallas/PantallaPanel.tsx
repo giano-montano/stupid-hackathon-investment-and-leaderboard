@@ -8,6 +8,8 @@ import { SeccionAsistentes } from "../secciones/SeccionAsistentes";
 import { SeccionDuracion } from "../secciones/SeccionDuracion";
 import { SeccionReset } from "../secciones/SeccionReset";
 import { SeccionProyectos } from "../secciones/SeccionProyectos";
+import { SeccionPitch } from "../secciones/SeccionPitch";
+import { SeccionOrden } from "../secciones/SeccionOrden";
 
 const FASES: Record<VistaAdmin["fase"], string> = {
   lobby: "Lobby",
@@ -39,8 +41,12 @@ export function PantallaPanel({ vista }: { vista: VistaAdmin }) {
       </header>
 
       <div className="admin__grid">
-        <SeccionAsistentes vista={vista} />
         <div className="admin__columna">
+          <SeccionOrden vista={vista} />
+          <SeccionAsistentes vista={vista} />
+        </div>
+        <div className="admin__columna">
+          <SeccionPitch vista={vista} />
           <SeccionDuracion vista={vista} />
           <SeccionReset />
         </div>
