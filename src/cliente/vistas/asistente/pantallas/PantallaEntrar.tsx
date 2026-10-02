@@ -8,7 +8,14 @@ import { Logo } from "../../../componentes/Logo";
 
 const NOMBRE_MAX = 24;
 
-export function PantallaEntrar({ sesionCerrada }: { sesionCerrada: boolean }) {
+export function PantallaEntrar({
+  sesionCerrada,
+  codigoEquipo = null,
+}: {
+  sesionCerrada: boolean;
+  /** Código del QR de un equipo: al entrar, se une solo (ticket 02). */
+  codigoEquipo?: string | null;
+}) {
   const { enviar, conexion } = useConexion("asistente");
   const [nombre, setNombre] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +47,9 @@ export function PantallaEntrar({ sesionCerrada }: { sesionCerrada: boolean }) {
       <h1 className="asistente__titulo">Stupid Hackathon</h1>
       <p className="asistente__subtitulo">Escribe tu nombre y entra. Nada de contraseñas.</p>
       {sesionCerrada && <p className="asistente__aviso">Tu sesión se cerró. Vuelve a entrar.</p>}
+      {codigoEquipo && (
+        <p className="asistente__aviso">Al entrar te unirás al equipo {codigoEquipo} 🤝</p>
+      )}
       <input
         className="campo"
         value={nombre}
