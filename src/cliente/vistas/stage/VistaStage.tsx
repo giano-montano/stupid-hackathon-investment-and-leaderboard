@@ -1,14 +1,19 @@
 // Vista del proyector (/stage), pública y de solo lectura. Fondo oscuro, pensada para laptop.
 // Elige la sub-pantalla según la fase; cada una vive en ./pantallas.
+import { useState } from "react";
 import { useConexion } from "../../conexion/hooks";
 import { Cargando } from "../../componentes/Cargando";
 import { IndicadorConexion } from "../../componentes/IndicadorConexion";
 import { PantallaLobby } from "./pantallas/PantallaLobby";
 import { PantallaPitch } from "./pantallas/PantallaPitch";
+import { PantallaRevelado } from "./pantallas/PantallaRevelado";
+import { MandoStage } from "./MandoStage";
+import { leerTokenAdmin } from "../../conexion/sesion";
 import "./stage.css";
 
 export default function VistaStage() {
   const { vista, estadoSocket } = useConexion("stage");
+  const [tieneAdmin] = useState(() => Boolean(leerTokenAdmin()));
 
   if (!vista) {
     return (
@@ -19,10 +24,13 @@ export default function VistaStage() {
   }
 
   let pantalla;
-  // Tickets siguientes: ramas por fase (ronda / teaser / revelado).
   switch (vista.fase) {
     case "pitches":
       pantalla = <PantallaPitch vista={vista} />;
+      break;
+    case "revelando":
+    case "revelado":
+      pantalla = <PantallaRevelado vista={vista} />;
       break;
     default:
       pantalla = <PantallaLobby vista={vista} />;
@@ -32,6 +40,8 @@ export default function VistaStage() {
     <div className="stage">
       <IndicadorConexion estado={estadoSocket} />
       {pantalla}
+      {/* Solo la laptop con sesión de admin controla el revelado desde aquí. */}
+      {tieneAdmin && <MandoStage vista={vista} />}
     </div>
   );
 }

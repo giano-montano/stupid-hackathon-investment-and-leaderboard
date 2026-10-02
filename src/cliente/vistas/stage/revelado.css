@@ -1,0 +1,326 @@
+/* Revelado (ticket 08) en el proyector. */
+.revelado {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 2rem 4rem 2.5rem;
+}
+
+.revelado__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.revelado__progreso {
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+.revelado__cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.revelado__titulo {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  color: var(--verde-acento);
+  letter-spacing: -0.02em;
+}
+
+.revelado__intro {
+  margin: 2rem 0;
+  text-align: center;
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+}
+
+.revelado__pista {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+/* ---------- Lista (último al 4.º) ---------- */
+.revelado__lista-envoltorio {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+.revelado__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.revelado__fila {
+  display: grid;
+  grid-template-columns: 5rem 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radio-grande);
+  background: rgb(26 22 56 / 0.85);
+  border: 1px solid rgb(117 228 111 / 0.2);
+}
+
+.revelado__pos {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--verde-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+.revelado__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.revelado__nombres {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.revelado__nombres strong {
+  font-size: 1.8rem;
+}
+
+.revelado__nombres span {
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+.revelado__barra-fondo {
+  height: 18px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  overflow: hidden;
+}
+
+.revelado__barra {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--verde-oscuro), var(--verde-acento));
+  box-shadow: 0 0 18px rgb(117 228 111 / 0.45);
+}
+
+.revelado__monto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 2rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  min-width: 12ch;
+}
+
+.revelado__monto small {
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+/* ---------- Podio ---------- */
+.revelado__podio-envoltorio {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.revelado__podio {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.revelado__columna {
+  flex: 1;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.revelado__columna-cima {
+  min-height: 12rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.75rem;
+}
+
+.revelado__columna-equipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.revelado__columna-equipo strong {
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.revelado__columna-equipo span {
+  opacity: 0.75;
+}
+
+.revelado__columna-avatares {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.revelado__columna-monto {
+  font-size: 1.6rem;
+  font-weight: 900;
+  opacity: 1 !important;
+  color: var(--verde-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+.revelado__columna-base {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-top: 1rem;
+  border-radius: var(--radio-grande) var(--radio-grande) 0 0;
+  font-size: 4rem;
+  font-weight: 900;
+  overflow: hidden;
+}
+
+.revelado__columna--1 .revelado__columna-base {
+  background: linear-gradient(180deg, #f5c542, #b8891a);
+  box-shadow: 0 0 40px rgb(245 197 66 / 0.4);
+}
+
+.revelado__columna--2 .revelado__columna-base {
+  background: linear-gradient(180deg, #d8dbe6, #8c90a3);
+}
+
+.revelado__columna--3 .revelado__columna-base {
+  background: linear-gradient(180deg, #e0975a, #9b5a2a);
+}
+
+/* ---------- Ganador ---------- */
+.revelado__ganador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.revelado__ganador-etiqueta {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--dorado);
+}
+
+.revelado__ganador-proyecto {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--verde-acento);
+  text-shadow: 0 0 40px rgb(117 228 111 / 0.45);
+}
+
+.revelado__ganador-equipo {
+  margin: 0;
+  font-size: 2rem;
+  opacity: 0.85;
+}
+
+.revelado__ganador-monto {
+  margin: 0.5rem 0;
+  font-size: 2.2rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.revelado__ganador-miembros {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.revelado__ganador-miembros li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.revelado__ganador-otros {
+  margin: 1.5rem 0 0;
+  font-size: 1.3rem;
+  opacity: 0.7;
+  white-space: pre;
+}
+
+/* ---------- Mando del MC (solo si la laptop tiene sesión de admin) ---------- */
+.mando {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+
+.mando:hover,
+.mando--destacado {
+  opacity: 1;
+}
+
+.mando__boton {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--fondo-oscuro);
+  background: var(--verde-acento);
+}
+
+.mando__boton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.mando__ayuda {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.mando__error {
+  color: #ff8a8d;
+  font-size: 0.9rem;
+}

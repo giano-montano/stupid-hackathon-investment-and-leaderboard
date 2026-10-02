@@ -13,6 +13,7 @@ import { useCodigoPendiente } from "./codigoPendiente";
 import { PantallaNuestroProyecto } from "./pantallas/PantallaNuestroProyecto";
 import { useNuestroProyecto } from "./nuestroProyecto";
 import { TeaserRonda } from "./inversion/TeaserRonda";
+import { PantallaRevelado } from "./pantallas/PantallaRevelado";
 import "./asistente.css";
 
 export default function VistaAsistente() {
@@ -46,7 +47,8 @@ export default function VistaAsistente() {
 
   let pantalla;
   if (!vista.yo) pantalla = <PantallaEntrar sesionCerrada={sesionCerrada} codigoEquipo={codigoPendiente} />;
-  // Tickets siguientes: agregar aquí ramas por fase/estado (inversión, revelado…).
+  else if (vista.revelado && !proyecto.abierto)
+    pantalla = <PantallaRevelado revelado={vista.revelado} yo={vista.yo} tengoEquipo={Boolean(vista.miEquipo)} />;
   else if (verPitch && vista.pitchActual)
     pantalla = (
       <PantallaPitch
@@ -90,7 +92,7 @@ export default function VistaAsistente() {
           {vista.ronda ? "Invertir" : "Ver pitch"}
         </button>
       )}
-      {vista.yo && !vista.pitchActual && vista.ultimaRonda && teaserVisto !== vista.ultimaRonda.equipoId && (
+      {vista.yo && !vista.revelado && !vista.pitchActual && vista.ultimaRonda && teaserVisto !== vista.ultimaRonda.equipoId && (
         <div className="asistente-inv__teaser-envoltorio">
           <TeaserRonda
             teaser={vista.ultimaRonda}

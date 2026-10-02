@@ -245,3 +245,18 @@
 .asistente__slot-inversion:empty {
   display: none;
 }
+
+/* Revelado (08) */
+.asistente-rev__puesto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.asistente-rev__medalla {
+  font-size: 5rem;
+  line-height: 1;
+}
+.asistente-rev__stats p {
+  margin: 0.4rem 0;
+}

@@ -384,3 +384,14 @@
   font-size: 1.6rem;
   color: var(--indigo);
 }
+
+/* Revelado (08) */
+.admin__lista-revelado {
+  margin: 0.75rem 0 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
