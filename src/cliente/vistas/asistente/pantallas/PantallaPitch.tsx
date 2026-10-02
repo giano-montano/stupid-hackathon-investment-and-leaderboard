@@ -2,6 +2,7 @@
 // Huecos previstos: botonera de reacciones (05) e inversión (06), marcados abajo.
 import { AnimatePresence, motion } from "motion/react";
 import { Avatar } from "../../../componentes/Avatar";
+import { BotoneraReacciones } from "../BotoneraReacciones";
 import type { VistaAsistente, Yo } from "../tipos";
 
 type PitchActual = NonNullable<VistaAsistente["pitchActual"]>;
@@ -66,8 +67,10 @@ export function PantallaPitch({
         </ul>
       </motion.div>
 
-      {/* Hueco ticket 05: botonera de reacciones (también para el equipo que pitchea). */}
-      <div className="asistente__slot-reacciones" data-slot="reacciones" />
+      {/* Ticket 05: botonera de reacciones (también para el equipo que pitchea). */}
+      <div className="asistente__slot-reacciones" data-slot="reacciones">
+        <BotoneraReacciones />
+      </div>
 
       {/* Hueco ticket 06: inversión (slider + atajos + timer) cuando pitch.estado === "invirtiendo"
           y no es mi equipo. Los miembros del equipo ven "no puedes invertir en tu propio equipo". */}

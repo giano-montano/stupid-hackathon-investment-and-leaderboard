@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Avatar } from "../../../componentes/Avatar";
 import { Logo } from "../../../componentes/Logo";
+import { ReaccionesFlotantes } from "../../../componentes/ReaccionesFlotantes";
 import type { VistaStage } from "../tipos";
 
 export function PantallaPitch({ vista }: { vista: VistaStage }) {
@@ -76,8 +77,10 @@ export function PantallaPitch({ vista }: { vista: VistaStage }) {
         )}
       </AnimatePresence>
 
-      {/* Hueco ticket 05: capa de reacciones flotando sobre todo el pitch (position: absolute). */}
-      <div className="stage__slot-reacciones" data-slot="reacciones" />
+      {/* Ticket 05: capa de reacciones flotando sobre todo el pitch (position: absolute). */}
+      <div className="stage__slot-reacciones" data-slot="reacciones">
+        <ReaccionesFlotantes max={60} tamano="4.5rem" />
+      </div>
     </div>
   );
 }

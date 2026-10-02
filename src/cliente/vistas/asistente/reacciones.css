@@ -1,0 +1,58 @@
+/* Botonera de reacciones del celular (ticket 05). */
+.asistente__slot-reacciones {
+  align-self: stretch;
+}
+
+.reacciones {
+  position: relative;
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.reacciones__titulo {
+  margin: 0 0 0.6rem;
+  font-weight: 800;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.reacciones__grilla {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.reacciones__boton {
+  aspect-ratio: 1;
+  min-height: 64px;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--fondo-claro);
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reacciones__boton:disabled {
+  opacity: 0.4;
+}
+
+.reacciones__estallidos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.reacciones__estallido {
+  position: absolute;
+  top: 45%;
+  font-size: 2rem;
+  translate: -50% 0;
+}

@@ -58,7 +58,10 @@ export type Resultado =
       eventos: Evento[];
       /** Va en el `respuesta` del ack al socket que envió el comando. */
       respuesta?: unknown;
-      /** true = el DO puede agrupar la escritura en SQLite (comandos muy frecuentes, p. ej. reacciones). */
+      /**
+       * true = el DO puede agrupar la escritura en SQLite (comandos muy frecuentes, p. ej. reacciones).
+       * Contrato: un comando diferible NO cambia ninguna proyección ni la alarma (el DO no las recalcula).
+       */
       diferible: boolean;
     }
   | { ok: false; error: ErrorMotor };

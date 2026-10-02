@@ -1,0 +1,28 @@
+/* Capa de reacciones flotando (ticket 05): cubre a su contenedor posicionado, sin capturar clics. */
+.reacciones-flotantes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Las partículas suben en unidades cqh (alto de esta capa). */
+  container-type: size;
+  z-index: 5;
+}
+
+.reacciones-flotantes__emoji {
+  position: absolute;
+  bottom: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.1em;
+  line-height: 1;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 12px rgb(0 0 0 / 0.45));
+}
+
+.reacciones-flotantes__etiqueta {
+  font-size: 0.4em;
+  font-weight: 900;
+  color: var(--verde-acento);
+  font-family: var(--fuente);
+}

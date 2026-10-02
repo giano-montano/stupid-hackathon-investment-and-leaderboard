@@ -28,6 +28,7 @@ import {
   type Estado,
   type Evento,
 } from "../motor";
+import { AgregadorReacciones, esEventoReacciones, VENTANA_AGREGACION_MS } from "../motor/features/reacciones/agregador";
 
 interface Adjunto {
   rol: Rol | null;
@@ -42,6 +43,9 @@ export class EventoDO extends DurableObject<Env> {
   /** Último JSON de vista enviado a cada socket (se pierde al hibernar: entonces se reenvía). */
   private ultimaVista = new WeakMap<WebSocket, string>();
   private persistenciaPendiente: ReturnType<typeof setTimeout> | null = null;
+  /** Reacciones (ticket 05): se acumulan y se difunden al stage cada ~300 ms. */
+  private reacciones = new AgregadorReacciones();
+  private envioReaccionesPendiente: ReturnType<typeof setTimeout> | null = null;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -141,8 +145,14 @@ export class EventoDO extends DurableObject<Env> {
     if (!r.ok) return { ok: false, codigo: r.error.codigo, mensaje: r.error.mensaje };
 
     this.estado = r.estado;
-    if (r.diferible) this.programarPersistencia();
-    else this.persistir();
+    if (r.diferible) {
+      // Comando muy frecuente (reacciones): no cambia proyecciones ni alarmas, así que solo
+      // se agrupa la escritura y se difunden sus eventos (que a su vez se agrupan, ver abajo).
+      this.programarPersistencia();
+      this.difundirEventos(r.eventos);
+      return { ok: true, respuesta: r.respuesta };
+    }
+    this.persistir();
     this.sincronizarAlarma();
     this.difundirEventos(r.eventos);
     this.difundirVistas();
@@ -229,7 +239,25 @@ export class EventoDO extends DurableObject<Env> {
     }
   }
 
-  private difundirEventos(eventos: Evento[]): void {
+  /** Reacciones (ticket 05): van al buffer y se difunden agregadas al vencer la ventana. */
+  private agruparReacciones(eventos: Evento[]): Evento[] {
+    const otros: Evento[] = [];
+    for (const ev of eventos) {
+      if (esEventoReacciones(ev.payload)) this.reacciones.agregar(ev.payload);
+      else otros.push(ev);
+    }
+    if (!this.reacciones.vacio && !this.envioReaccionesPendiente) {
+      this.envioReaccionesPendiente = setTimeout(() => {
+        this.envioReaccionesPendiente = null;
+        const agregados = this.reacciones.vaciar();
+        this.difundirEventos(agregados.map((payload) => ({ audiencia: { tipo: "stage" }, payload })), false);
+      }, VENTANA_AGREGACION_MS);
+    }
+    return otros;
+  }
+
+  private difundirEventos(eventos: Evento[], agrupar = true): void {
+    if (agrupar) eventos = this.agruparReacciones(eventos);
     if (eventos.length === 0) return;
     const sockets = this.socketsAbiertos();
     const ahora = Date.now();
