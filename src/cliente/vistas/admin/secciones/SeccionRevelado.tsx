@@ -65,6 +65,25 @@ export function SeccionRevelado({ vista }: { vista: VistaAdmin }) {
               ▶ Siguiente paso
             </button>
           )}
+          {vista.fase === "revelado" && (
+            <div className="admin__fila">
+              <span>
+                Recap: <strong>{vista.recapPublicado ? "publicado ✅" : "sin publicar"}</strong>
+              </span>
+              <button
+                className={`admin__mini${vista.recapPublicado ? " admin__mini--peligro" : ""}`}
+                onClick={() => ejecutar({ tipo: "publicarRecap", publicar: !vista.recapPublicado })}
+                disabled={enviando}
+              >
+                {vista.recapPublicado ? "Despublicar" : "Publicar recap"}
+              </button>
+              {vista.recapPublicado && (
+                <a href="/recap" target="_blank" rel="noreferrer">
+                  Ver ↗
+                </a>
+              )}
+            </div>
+          )}
           {r.revelados.length > 0 && (
             <ol className="admin__lista-revelado">
               {[...r.revelados].reverse().map((p) => (

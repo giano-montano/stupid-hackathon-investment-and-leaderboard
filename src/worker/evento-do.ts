@@ -73,8 +73,11 @@ export class EventoDO extends DurableObject<Env> {
       return new Response(null, { status: 101, webSocket: cliente });
     }
     if (url.pathname === "/api/recap") {
-      // Ticket 10: devolver 404 si el recap no está publicado y cabeceras de caché cortas.
-      return Response.json(vistaRecap(this.estado));
+      // Sin publicar: 404 sin datos. Publicado: JSON con caché corta (se puede despublicar).
+      const recap = vistaRecap(this.estado);
+      const cache = { "Cache-Control": "public, max-age=30" };
+      if (!recap.publicado) return Response.json({ publicado: false }, { status: 404, headers: { "Cache-Control": "no-store" } });
+      return Response.json(recap, { headers: cache });
     }
     return new Response("No encontrado", { status: 404 });
   }

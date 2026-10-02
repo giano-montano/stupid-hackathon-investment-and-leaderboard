@@ -11,7 +11,7 @@ import { PantallaMiEquipo } from "./pantallas/PantallaMiEquipo";
 import { PantallaPitch } from "./pantallas/PantallaPitch";
 import { useCodigoPendiente } from "./codigoPendiente";
 import { PantallaNuestroProyecto } from "./pantallas/PantallaNuestroProyecto";
-import { useNuestroProyecto } from "./nuestroProyecto";
+import { abrirNuestroProyecto, useNuestroProyecto } from "./nuestroProyecto";
 import { TeaserRonda } from "./inversion/TeaserRonda";
 import { PantallaRevelado } from "./pantallas/PantallaRevelado";
 import "./asistente.css";
@@ -48,7 +48,15 @@ export default function VistaAsistente() {
   let pantalla;
   if (!vista.yo) pantalla = <PantallaEntrar sesionCerrada={sesionCerrada} codigoEquipo={codigoPendiente} />;
   else if (vista.revelado && !proyecto.abierto)
-    pantalla = <PantallaRevelado revelado={vista.revelado} yo={vista.yo} tengoEquipo={Boolean(vista.miEquipo)} />;
+    pantalla = (
+      <PantallaRevelado
+        revelado={vista.revelado}
+        yo={vista.yo}
+        tengoEquipo={Boolean(vista.miEquipo)}
+        recapPublicado={vista.recapPublicado}
+        alAbrirProyecto={vista.miProyecto ? abrirNuestroProyecto : undefined}
+      />
+    );
   else if (verPitch && vista.pitchActual)
     pantalla = (
       <PantallaPitch

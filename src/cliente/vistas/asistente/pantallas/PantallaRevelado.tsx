@@ -8,7 +8,20 @@ type Revelado = NonNullable<VistaAsistente["revelado"]>;
 
 const MEDALLA: Record<number, string> = { 1: "🥇", 2: "🥈", 3: "🥉" };
 
-export function PantallaRevelado({ revelado: r, yo, tengoEquipo }: { revelado: Revelado; yo: Yo; tengoEquipo: boolean }) {
+export function PantallaRevelado({
+  revelado: r,
+  yo,
+  tengoEquipo,
+  recapPublicado,
+  alAbrirProyecto,
+}: {
+  revelado: Revelado;
+  yo: Yo;
+  tengoEquipo: boolean;
+  recapPublicado: boolean;
+  /** Abre "Nuestro proyecto" (links del recap). */
+  alAbrirProyecto?: () => void;
+}) {
   return (
     <main className="asistente__pantalla">
       <p className="asistente__etiqueta">🏆 Revelado</p>
@@ -71,6 +84,17 @@ export function PantallaRevelado({ revelado: r, yo, tengoEquipo }: { revelado: R
             )}
           </p>
         </motion.div>
+      )}
+
+      {recapPublicado && (
+        <a className="boton" href="/recap">
+          📸 Ver el recap
+        </a>
+      )}
+      {r.terminado && alAbrirProyecto && (
+        <button className="asistente__enlace" type="button" onClick={alAbrirProyecto}>
+          Agregar links de nuestro proyecto (GitHub, slides, video)
+        </button>
       )}
     </main>
   );

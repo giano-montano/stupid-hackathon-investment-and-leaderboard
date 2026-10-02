@@ -10,10 +10,10 @@ Las inversiones individuales nunca se muestran. Mientras no está publicado, `/r
 
 **Blocked by:** 05 — Reacciones y overlay; 08 — Revelado; 09 — Nuestro proyecto
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Comando de admin `publicarRecap(sí|no)`, que solo se acepta en la fase `revelado`. Con tests.
-- [ ] Proyección `vistaRecap(estado)` con tests: incluye podio, totales por equipo, links y la reacción top; **no** incluye montos individuales ni nada si el recap no está publicado.
-- [ ] Endpoint HTTP GET (JSON) servido por el Worker y el Durable Object, sin WebSocket y con cabeceras de caché cortas.
-- [ ] Página `/recap` responsive y compartible: título, descripción y meta tags Open Graph básicos para la previsualización en LinkedIn/IG. Usa la paleta DSC.
-- [ ] Toggle publicar/despublicar en `/admin`.
+- [x] Comando de admin `publicarRecap(sí|no)`, que solo se acepta en la fase `revelado`. Con tests.
+- [x] Proyección `vistaRecap(estado)` con tests: incluye podio, totales por equipo, links y la reacción top; **no** incluye montos individuales ni nada si el recap no está publicado.
+- [x] Endpoint HTTP GET (JSON) servido por el Worker y el Durable Object, sin WebSocket y con cabeceras de caché cortas.
+- [x] Página `/recap` responsive y compartible: título, descripción y meta tags Open Graph básicos para la previsualización en LinkedIn/IG. Usa la paleta DSC.
+- [x] Toggle publicar/despublicar en `/admin`.

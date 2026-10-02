@@ -28,7 +28,7 @@ export function vistaAdmin(_e: Estado, _cx: CtxVista) {
 }
 
 export function vistaRecap(e: Estado) {
-  // Ticket 10 puede armar sus tarjetas con esto o con `reaccionesDe(e, equipoId)`.
+  // El recap (10) usa `reaccionesDe`; esto queda para los tests de 05. /api/recap responde 404 sin publicar.
   const porEquipo: Record<string, { emoji: Emoji; conteo: number }[]> = {};
   for (const equipoId of Object.keys(e.equipos)) porEquipo[equipoId] = reaccionesDe(e, equipoId);
   return {
