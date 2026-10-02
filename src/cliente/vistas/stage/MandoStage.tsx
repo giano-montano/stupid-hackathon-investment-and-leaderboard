@@ -1,6 +1,6 @@
 // Control del revelado desde /stage (ticket 08). El stage es público, así que los comandos van
 // por la conexión de ADMIN: solo aparece si esta laptop tiene sesión de admin (/admin).
-// - Fase `pitches` sin pitch activo: botón "🏆 Revelar".
+// - Fase `pitches` sin pitch activo ni equipos pendientes: botón "🏆 Revelar".
 // - Fase `revelando`: espacio, flechas → / ↓ o PageDown (clickers de presentación) = siguiente paso.
 import { useEffect, useRef, useState } from "react";
 import { useConexion } from "../../conexion/hooks";
@@ -17,7 +17,10 @@ export function MandoStage({ vista }: { vista: VistaStage }) {
   const esAdmin = Boolean(vistaAdmin);
   const revelando = vista.fase === "revelando";
   const puedeRevelar =
-    vista.fase === "pitches" && !vista.pitchActual && (vistaAdmin?.equiposParaRevelar ?? 0) > 0;
+    vista.fase === "pitches" &&
+    !vista.pitchActual &&
+    !vista.siguientePitch && // con equipos pendientes, revelar (irreversible) solo desde /admin
+    (vistaAdmin?.equiposParaRevelar ?? 0) > 0;
 
   async function ejecutar(cmd: Parameters<typeof enviar>[0]) {
     if (enviandoRef.current) return;
@@ -47,8 +50,7 @@ export function MandoStage({ vista }: { vista: VistaStage }) {
   if (!esAdmin) return null;
 
   async function revelar() {
-    const pendientes = vista.siguientePitch ? " Ojo: aún hay equipos sin pitchear y quedarán fuera del ranking." : "";
-    if (!confirm(`¿Empezar el revelado?${pendientes}`)) return;
+    if (!confirm("¿Empezar el revelado?")) return;
     await ejecutar({ tipo: "iniciarRevelado" });
   }
 

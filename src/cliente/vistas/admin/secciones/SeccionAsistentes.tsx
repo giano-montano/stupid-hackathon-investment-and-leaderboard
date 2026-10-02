@@ -15,7 +15,7 @@ export function SeccionAsistentes({ vista }: { vista: VistaAdmin }) {
   const visibles = soloConectados ? personas.filter((p) => p.conectado) : personas;
 
   async function expulsar(p: PersonaAdmin) {
-    if (!confirm(`¿Expulsar a ${p.nombre}? Se borran su cuenta, su equipo y sus inversiones.`)) return;
+    if (!confirm(`¿Expulsar a ${p.nombre}? Se borran su cuenta y sus inversiones (su equipo se queda).`)) return;
     setError(null);
     const r = await enviar({ tipo: "expulsar", personaId: p.id });
     if (!r.ok) setError(r.mensaje);

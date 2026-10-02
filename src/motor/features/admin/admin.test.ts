@@ -242,8 +242,7 @@ describe("reset", () => {
     crearEquipo(p, ana.id, "A");
     abrirRonda(p, crearEquipo(p, beto, "B").equipoId);
     p.ok({ tipo: "invertir", monto: 500_000 }, asistente(ana.id));
-    // Forzado: reacciones (05), revelado (08) y recap (10) aún no tienen comandos.
-    p.estado.recapPublicado = true;
+    // Forzado: estado de revelado y reacciones (el recap publicado bloquea el reset, ver blindajes.test.ts).
     p.estado.pasoRevelado = 3;
     p.estado.reacciones.eqA = { "🔥": 10 };
     p.ok({ tipo: "fijarDuracion", seg: 45 }, ADMIN);

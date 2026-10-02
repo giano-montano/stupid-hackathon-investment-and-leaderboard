@@ -70,6 +70,9 @@ export const comandos: HandlersDe<ComandoAdmin> = {
   expulsar(e, cmd, actor) {
     const noAdmin = exigirAdmin(actor);
     if (noAdmin) return noAdmin;
+    if (e.fase === "revelando" || e.fase === "revelado") {
+      return rechazar("en_revelado", "Ya empezó el revelado: no se puede cambiar el ranking ahora.");
+    }
     if (typeof cmd.personaId !== "string" || !e.personas[cmd.personaId]) {
       return rechazar("persona_inexistente", "Esa persona ya no existe.");
     }
@@ -83,6 +86,9 @@ export const comandos: HandlersDe<ComandoAdmin> = {
   fusionar(e, cmd, actor) {
     const noAdmin = exigirAdmin(actor);
     if (noAdmin) return noAdmin;
+    if (e.fase === "revelando" || e.fase === "revelado") {
+      return rechazar("en_revelado", "Ya empezó el revelado: no se puede cambiar el ranking ahora.");
+    }
     const { duplicadoId, originalId } = cmd;
     if (typeof duplicadoId !== "string" || typeof originalId !== "string") {
       return rechazar("persona_inexistente", "Elige las dos cuentas.");
@@ -119,6 +125,8 @@ export const comandos: HandlersDe<ComandoAdmin> = {
   reset(e, _cmd, actor) {
     const noAdmin = exigirAdmin(actor);
     if (noAdmin) return noAdmin;
+    // El recap publicado es el recuerdo del evento real: hay que despublicarlo a propósito antes de borrar todo.
+    if (e.recapPublicado) return rechazar("recap_publicado", "Despublica el recap antes de resetear.");
     // Se conserva la configuración y las sesiones de admin; todo lo demás vuelve al valor inicial.
     const conservar: Partial<Estado> = { config: e.config, adminTokens: e.adminTokens };
     for (const clave of Object.keys(e)) delete (e as unknown as Record<string, unknown>)[clave];

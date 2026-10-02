@@ -206,19 +206,17 @@ describe("cancelarPitch", () => {
 });
 
 describe("mover (admin)", () => {
-  it("mueve a una persona en cualquier fase y conserva sus inversiones", () => {
+  it("mueve a una persona tras cerrar la ronda y conserva sus inversiones", () => {
     const { p, ana, beto, a, b } = conEquipos();
     p.ok({ tipo: "iniciarPitch", equipoId: a }, ADMIN);
     p.ok({ tipo: "abrirInversion" }, ADMIN);
     // Inversión ya hecha: debe sobrevivir al movimiento.
     p.ok({ tipo: "invertir", monto: 500 }, asistente(beto));
+    p.ok({ tipo: "cerrarRonda" }, ADMIN);
 
     p.ok({ tipo: "mover", personaId: beto, equipoId: a }, ADMIN);
     expect(p.vistaAsistente(beto).miEquipo?.id).toBe(a);
-    expect(p.vistaAsistente(beto).esMiPitch).toBe(true);
-    expect(p.vistaStage().pitchActual?.miembros.map((m) => m.nombre)).toEqual(["Ana", "Beto"]);
-    expect(p.vistaAsistente(beto).ronda?.miMonto).toBe(500);
-    expect(p.vistaAdmin().ronda?.invirtieron).toBe(1);
+    expect(p.vistaAsistente(beto).ultimaRonda?.miMonto).toBe(500);
     // El equipo B queda vacío pero no desaparece (lo elimina el admin si quiere).
     expect(p.vistaAdmin().equipos.find((e) => e.id === b)?.miembros).toEqual([]);
 

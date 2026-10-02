@@ -38,6 +38,8 @@ interface Adjunto {
 const ROLES: readonly Rol[] = ["asistente", "stage", "admin"];
 const RETRASO_PERSISTENCIA_DIFERIBLE_MS = 2000;
 
+const MAX_COMANDOS_POR_SEGUNDO = 15;
+
 export class EventoDO extends DurableObject<Env> {
   private estado!: Estado;
   /** Último JSON de vista enviado a cada socket (se pierde al hibernar: entonces se reenvía). */
@@ -46,6 +48,10 @@ export class EventoDO extends DurableObject<Env> {
   /** Reacciones (ticket 05): se acumulan y se difunden al stage cada ~300 ms. */
   private reacciones = new AgregadorReacciones();
   private envioReaccionesPendiente: ReturnType<typeof setTimeout> | null = null;
+  /** Último JSON escrito en SQLite: si no cambió, no se reescribe (cuida el cupo de escrituras). */
+  private ultimoJsonPersistido: string | null = null;
+  /** Límite de comandos por socket (anti-spam desde devtools); se pierde al hibernar, no importa. */
+  private cuotaComandos = new WeakMap<WebSocket, { desde: number; n: number }>();
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -92,10 +98,17 @@ export class EventoDO extends DurableObject<Env> {
       return this.enviar(ws, { tipo: "error", id: null, codigo: "json_invalido", mensaje: "Mensaje inválido.", ahora: Date.now() });
     }
 
+    if (typeof msg !== "object" || msg === null) {
+      return this.enviar(ws, { tipo: "error", id: null, codigo: "json_invalido", mensaje: "Mensaje inválido.", ahora: Date.now() });
+    }
+
     if (msg.tipo === "ping") return this.enviar(ws, { tipo: "pong" });
 
     if (msg.tipo === "hola") {
       const rol = ROLES.includes(msg.rol) ? msg.rol : null;
+      if (!rol) {
+        return this.enviar(ws, { tipo: "error", id: null, codigo: "rol_invalido", mensaje: "Rol inválido.", ahora: Date.now() });
+      }
       ws.serializeAttachment({ rol, token: typeof msg.token === "string" ? msg.token : null } satisfies Adjunto);
       this.ultimaVista.delete(ws);
       // Este socket recibe su snapshot marcado como respuesta al hola; el resto (stage/admin)
@@ -104,7 +117,14 @@ export class EventoDO extends DurableObject<Env> {
     }
 
     if (msg.tipo === "cmd") {
-      const id = typeof msg.id === "string" ? msg.id : null;
+      if (typeof msg.id !== "string") {
+        // Sin id string el cliente no recibiría el ack (p. ej. el token de `entrar`): no se ejecuta.
+        return this.enviar(ws, { tipo: "error", id: null, codigo: "id_invalido", mensaje: "Mensaje inválido.", ahora: Date.now() });
+      }
+      const id = msg.id;
+      if (this.excedeCuota(ws)) {
+        return this.enviar(ws, { tipo: "error", id, codigo: "demasiado_rapido", mensaje: "Más despacio 🙂", ahora: Date.now() });
+      }
       const adj = this.adjunto(ws);
       const actor = resolverActor(this.estado, adj.rol, adj.token);
       const respuesta = this.ejecutar(msg.cmd, actor);
@@ -167,11 +187,27 @@ export class EventoDO extends DurableObject<Env> {
       clearTimeout(this.persistenciaPendiente);
       this.persistenciaPendiente = null;
     }
-    this.ctx.storage.sql.exec(
-      "INSERT OR REPLACE INTO estado (id, json, actualizado) VALUES (1, ?, ?)",
-      JSON.stringify(this.estado),
-      Date.now(),
-    );
+    const json = JSON.stringify(this.estado);
+    if (json === this.ultimoJsonPersistido) return;
+    try {
+      this.ctx.storage.sql.exec("INSERT OR REPLACE INTO estado (id, json, actualizado) VALUES (1, ?, ?)", json, Date.now());
+      this.ultimoJsonPersistido = json;
+    } catch (err) {
+      // Si SQLite falla (p. ej. cupo diario agotado) el juego sigue en memoria en vez de congelarse.
+      console.error("No se pudo persistir el estado", err);
+    }
+  }
+
+  /** true si el socket mandó más de MAX_COMANDOS_POR_SEGUNDO en el último segundo. */
+  private excedeCuota(ws: WebSocket): boolean {
+    const ahora = Date.now();
+    const c = this.cuotaComandos.get(ws);
+    if (!c || ahora - c.desde >= 1000) {
+      this.cuotaComandos.set(ws, { desde: ahora, n: 1 });
+      return false;
+    }
+    c.n += 1;
+    return c.n > MAX_COMANDOS_POR_SEGUNDO;
   }
 
   /** Para comandos muy frecuentes (reacciones): agrupa escrituras (free tier: 100k filas escritas/día). */

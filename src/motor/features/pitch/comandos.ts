@@ -108,6 +108,12 @@ export const comandos: HandlersDe<ComandoPitch> = {
     if (cmd.equipoId !== null && (typeof cmd.equipoId !== "string" || !e.equipos[cmd.equipoId])) {
       return rechazar("equipo_inexistente", "Ese equipo no existe.");
     }
+    // Mover desde o hacia el equipo en ronda abierta permitiría invertir en el propio equipo.
+    const origen = persona.equipoId ? e.equipos[persona.equipoId] : undefined;
+    const destino = cmd.equipoId ? e.equipos[cmd.equipoId] : undefined;
+    if (origen?.estado === "invirtiendo" || destino?.estado === "invirtiendo") {
+      return rechazar("equipo_en_ronda", "Hay una ronda abierta para ese equipo: mueve a la persona cuando cierre.");
+    }
     // Las inversiones ya hechas se mantienen (spec). El equipo anterior no se borra aunque quede vacío.
     persona.equipoId = cmd.equipoId;
   },
@@ -117,6 +123,9 @@ export const comandos: HandlersDe<ComandoPitch> = {
     if (noAdmin) return noAdmin;
     const equipo = typeof cmd.equipoId === "string" ? e.equipos[cmd.equipoId] : undefined;
     if (!equipo) return rechazar("equipo_inexistente", "Ese equipo no existe.");
+    if (e.fase === "revelando" || e.fase === "revelado") {
+      return rechazar("en_revelado", "Ya empezó el revelado: no se puede cambiar el ranking ahora.");
+    }
     if (equipo.estado === "pitcheando" || equipo.estado === "invirtiendo") {
       return rechazar("equipo_activo", `"${equipo.nombre}" está en pleno pitch o ronda: no se puede eliminar ahora.`);
     }

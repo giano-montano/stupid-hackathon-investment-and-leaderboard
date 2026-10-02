@@ -20,7 +20,9 @@ export interface Instantanea<R extends Rol> {
 }
 
 const TIMEOUT_COMANDO_MS = 10_000;
-const PING_MS = 25_000;
+const PING_MS = 10_000;
+/** Sin ningún mensaje del servidor (ni el pong) durante este tiempo, el socket se da por muerto. */
+const SILENCIO_MAX_MS = 25_000;
 
 export class Conexion<R extends Rol> {
   private ws: WebSocket | null = null;
@@ -32,6 +34,8 @@ export class Conexion<R extends Rol> {
   private escuchas = new Set<() => void>();
   private escuchasEventos = new Set<(e: EventoPayload) => void>();
   private iniciada = false;
+  /** Hora del último mensaje recibido: detecta sockets "zombie" (OPEN pero muertos tras cambiar de red). */
+  private ultimoMensaje = Date.now();
   /** Diferencia reloj servidor - reloj cliente (ms). Úsala con `ahoraServidor()` para timers. */
   desfaseMs = 0;
   instantanea: Instantanea<R> = { vista: undefined, estadoSocket: "conectando", identificado: false };
@@ -46,7 +50,11 @@ export class Conexion<R extends Rol> {
     this.iniciada = true;
     this.conectar();
     const despertar = () => {
-      if (this.ws?.readyState !== WebSocket.OPEN && this.ws?.readyState !== WebSocket.CONNECTING) {
+      const abierto = this.ws?.readyState === WebSocket.OPEN;
+      if (abierto && Date.now() - this.ultimoMensaje > PING_MS + 5_000) {
+        // Celular desbloqueado o cambio WiFi -> datos: el socket puede seguir "OPEN" pero muerto.
+        this.forzarReconexion();
+      } else if (!abierto && this.ws?.readyState !== WebSocket.CONNECTING) {
         this.intentos = 0;
         this.conectar();
       }
@@ -72,6 +80,7 @@ export class Conexion<R extends Rol> {
       const timer = setTimeout(() => {
         this.pendientes.delete(id);
         resolve({ ok: false, codigo: "timeout", mensaje: "El servidor no respondió. Intenta de nuevo." });
+        this.forzarReconexion();
       }, TIMEOUT_COMANDO_MS);
       this.pendientes.set(id, (r) => {
         clearTimeout(timer);
@@ -98,6 +107,24 @@ export class Conexion<R extends Rol> {
 
   // ---------- internos ----------
 
+  /** Abandona el socket actual (aunque parezca abierto) y abre uno nuevo de inmediato. */
+  private forzarReconexion(): void {
+    const viejo = this.ws;
+    this.ws = null; // su onclose tardío se ignora (compara con this.ws)
+    if (this.ping) clearInterval(this.ping);
+    for (const resolver of this.pendientes.values()) {
+      resolver({ ok: false, codigo: "desconectado", mensaje: "Se cortó la conexión. Intenta de nuevo." });
+    }
+    this.pendientes.clear();
+    try {
+      viejo?.close();
+    } catch {
+      /* ya cerrado */
+    }
+    this.intentos = 0;
+    this.conectar();
+  }
+
   private conectar(): void {
     if (this.reintento) clearTimeout(this.reintento);
     this.reintento = null;
@@ -108,12 +135,20 @@ export class Conexion<R extends Rol> {
 
     ws.onopen = () => {
       this.intentos = 0;
+      this.ultimoMensaje = Date.now();
       this.actualizar({ estadoSocket: "abierto" });
       this.identificar();
       if (this.ping) clearInterval(this.ping);
-      this.ping = setInterval(() => this.mandar({ tipo: "ping" }), PING_MS);
+      this.ping = setInterval(() => {
+        if (Date.now() - this.ultimoMensaje > SILENCIO_MAX_MS) return this.forzarReconexion();
+        this.mandar({ tipo: "ping" });
+      }, PING_MS);
     };
-    ws.onmessage = (ev) => this.recibir(ev.data as string);
+    ws.onmessage = (ev) => {
+      if (this.ws !== ws) return;
+      this.ultimoMensaje = Date.now();
+      this.recibir(ev.data as string);
+    };
     ws.onclose = () => {
       if (this.ws !== ws) return;
       if (this.ping) clearInterval(this.ping);

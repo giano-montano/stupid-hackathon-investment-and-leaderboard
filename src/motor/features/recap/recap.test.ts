@@ -57,10 +57,12 @@ describe("publicarRecap", () => {
     expect(p.vistaRecap()).toMatchObject({ publicado: false, recap: null });
   });
 
-  it("reset lo despublica", () => {
+  it("reset exige despublicar antes; luego no queda recap", () => {
     const { p } = partidaRevelada();
     revelarTodo(p);
     p.ok({ tipo: "publicarRecap", publicar: true }, ADMIN);
+    expect(p.aplicar({ tipo: "reset" }, ADMIN).ok).toBe(false);
+    p.ok({ tipo: "publicarRecap", publicar: false }, ADMIN);
     p.ok({ tipo: "reset" }, ADMIN);
     expect(p.vistaRecap()).toMatchObject({ publicado: false, recap: null });
   });
