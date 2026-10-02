@@ -4,7 +4,7 @@
 
 ## Goal
 
-Construir una mini plataforma web para correr **una stupid hackathon express** en la integración de **DSC PUCP** (jueves **2 de octubre de 2026**), donde:
+Construir una mini plataforma web para correr **una stupid hackathon express** en la integración de **DSC PUCP** (viernes **2 de octubre de 2026**), donde:
 
 1. Los asistentes entran rápido desde su celular.
 2. Se arman equipos en vivo (presencial) y se registran en la app con buena UX.

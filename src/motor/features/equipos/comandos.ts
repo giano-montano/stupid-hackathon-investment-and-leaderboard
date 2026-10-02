@@ -91,6 +91,10 @@ export const comandos: HandlersDe<ComandoEquipos> = {
       const bloqueo = bloqueoCambio(e);
       if (bloqueo) return bloqueo;
       sacarDeEquipo(e, yo);
+    } else if (e.fase !== "lobby") {
+      // Tras el primer pitch no se crean equipos (evita cuentas extra con cheque propio);
+      // quien llega tarde se une a uno existente con su código.
+      return rechazar("equipos_cerrados", "Ya empezaron los pitches: únete a un equipo existente con su código.");
     }
 
     const id = entorno.azar.id();

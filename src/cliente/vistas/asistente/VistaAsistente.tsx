@@ -69,7 +69,12 @@ export default function VistaAsistente() {
     );
   else if (!vista.miEquipo)
     pantalla = (
-      <PantallaSinEquipo yo={vista.yo} codigoPendiente={codigoPendiente} descartarCodigo={descartarCodigo} />
+      <PantallaSinEquipo
+        yo={vista.yo}
+        codigoPendiente={codigoPendiente}
+        descartarCodigo={descartarCodigo}
+        puedeCrear={vista.fase === "lobby"}
+      />
     );
   else if (proyecto.abierto && vista.miProyecto)
     pantalla = (

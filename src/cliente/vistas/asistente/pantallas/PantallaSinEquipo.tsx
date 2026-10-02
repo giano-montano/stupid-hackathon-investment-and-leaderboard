@@ -1,4 +1,4 @@
-// Sin equipo: recordatorio + unirse con código (o QR) + crear equipo.
+// Sin equipo: recordatorio + unirse con código (o QR) + crear equipo (solo en el lobby).
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { useConexion } from "../../../conexion/hooks";
@@ -12,10 +12,13 @@ export function PantallaSinEquipo({
   yo,
   codigoPendiente,
   descartarCodigo,
+  puedeCrear,
 }: {
   yo: Yo;
   codigoPendiente: string | null;
   descartarCodigo: () => void;
+  /** Tras el primer pitch ya no se crean equipos: solo unirse a uno existente. */
+  puedeCrear: boolean;
 }) {
   const { enviar } = useConexion("asistente");
   const [modo, setModo] = useState<"unirse" | "crear">("unirse");
@@ -74,6 +77,7 @@ export function PantallaSinEquipo({
       <h1 className="asistente__titulo">¡Hola, {yo.nombre}!</h1>
       <p className="asistente__aviso">⚠️ Necesitas un equipo para poder invertir.</p>
 
+      {puedeCrear && (
       <div className="asistente__pestanas" role="tablist">
         <button
           type="button"
@@ -100,10 +104,15 @@ export function PantallaSinEquipo({
           Crear equipo
         </button>
       </div>
+      )}
 
-      {modo === "unirse" ? (
+      {modo === "unirse" || !puedeCrear ? (
         <form className="asistente__formulario" onSubmit={alUnirse}>
-          <p className="asistente__subtitulo">Pide el código de 4 letras a tu equipo o escanea su QR.</p>
+          <p className="asistente__subtitulo">
+            {puedeCrear
+              ? "Pide el código de 4 letras a tu equipo o escanea su QR."
+              : "Ya empezaron los pitches: pide el código de 4 letras a un equipo o escanea su QR."}
+          </p>
           <input
             className="campo asistente__campo-codigo"
             value={codigo}

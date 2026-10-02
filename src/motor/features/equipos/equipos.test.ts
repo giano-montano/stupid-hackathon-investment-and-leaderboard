@@ -26,6 +26,19 @@ describe("crearEquipo", () => {
     });
   });
 
+  it("tras el primer pitch nadie crea equipos, pero quien llega tarde se une a uno existente", () => {
+    const p = nuevaPartida();
+    const ana = p.entrar("Ana");
+    const beto = p.entrar("Beto");
+    const a = crear(p, ana, "A");
+    const b = crear(p, beto, "B");
+    p.ok({ tipo: "iniciarPitch", equipoId: a.equipoId }, ADMIN);
+    const tarde = p.entrar("Tardón");
+    expect(codigoError(p.aplicar({ tipo: "crearEquipo", nombre: "Nuevo" }, asistente(tarde)))).toBe("equipos_cerrados");
+    p.ok({ tipo: "unirseEquipo", codigo: b.codigo }, asistente(tarde));
+    expect(p.vistaAsistente(tarde).miEquipo?.id).toBe(b.equipoId);
+  });
+
   it("el nombre del proyecto es opcional", () => {
     const p = nuevaPartida();
     const ana = p.entrar("Ana");
