@@ -1,0 +1,88 @@
+// Control del pitch (ticket 04): equipo pitcheando ahora y botón "Iniciar pitch" del siguiente.
+// Ticket 06: agregar aquí (o en su propia sección) abrir ronda, +15 s, cerrar y el contador X/Y.
+import { useState } from "react";
+import { Avatar } from "../../../componentes/Avatar";
+import { useConexion } from "../../../conexion/hooks";
+import type { VistaAdmin } from "../tipos";
+
+export function SeccionPitch({ vista }: { vista: VistaAdmin }) {
+  const { enviar } = useConexion("admin");
+  const [error, setError] = useState<string | null>(null);
+  const [enviando, setEnviando] = useState(false);
+
+  const actual = vista.equipos.find((e) => e.id === vista.pitchActualId) ?? null;
+  const siguiente = vista.equipos.find((e) => e.id === vista.siguienteEquipoId) ?? null;
+  const total = vista.equipos.length;
+  const hechos = vista.equipos.filter((e) => e.estado === "cerrado").length;
+
+  async function ejecutar(cmd: Parameters<typeof enviar>[0]) {
+    setEnviando(true);
+    setError(null);
+    const r = await enviar(cmd);
+    setEnviando(false);
+    if (!r.ok) setError(r.mensaje);
+  }
+
+  async function iniciar() {
+    if (!siguiente) return;
+    if (
+      vista.fase === "lobby" &&
+      !confirm(`¿Iniciar el primer pitch con "${siguiente.nombre}"? Desde ahora nadie podrá cambiarse de equipo.`)
+    ) {
+      return;
+    }
+    await ejecutar({ tipo: "iniciarPitch", equipoId: siguiente.id });
+  }
+
+  async function cancelar() {
+    if (!actual) return;
+    if (!confirm(`¿Cancelar el pitch de "${actual.nombre}"? Vuelve a quedar pendiente.`)) return;
+    await ejecutar({ tipo: "cancelarPitch" });
+  }
+
+  return (
+    <section className="admin__seccion admin__seccion--pitch">
+      <div className="admin__seccion-cabecera">
+        <h2>Pitch</h2>
+        <span className="admin__suave">
+          {hechos}/{total} pitchearon
+        </span>
+      </div>
+
+      {actual ? (
+        <div className="admin__pitch-actual">
+          <p className="admin__etiqueta">{actual.estado === "invirtiendo" ? "Ronda abierta" : "Pitcheando ahora 🗣️"}</p>
+          <p className="admin__pitch-nombre">{actual.nombre}</p>
+          {actual.proyecto && <p className="admin__suave">{actual.proyecto}</p>}
+          <div className="admin__avatares">
+            {actual.miembros.map((m) => (
+              <Avatar key={m.id} seed={m.id} size={28} titulo={m.nombre} />
+            ))}
+          </div>
+          {/* Hueco del ticket 06: botón "Abrir inversión", +15 s, cerrar ronda y "X/Y invirtieron". */}
+          <div className="admin__fila">
+            {actual.estado === "pitcheando" && (
+              <button className="admin__mini" onClick={cancelar} disabled={enviando}>
+                Cancelar pitch
+              </button>
+            )}
+          </div>
+        </div>
+      ) : siguiente ? (
+        <div className="admin__pitch-actual">
+          <p className="admin__etiqueta">Siguiente</p>
+          <p className="admin__pitch-nombre">{siguiente.nombre}</p>
+          {siguiente.proyecto && <p className="admin__suave">{siguiente.proyecto}</p>}
+          <button className="boton admin__boton-grande" onClick={iniciar} disabled={enviando}>
+            ▶ Iniciar pitch
+          </button>
+        </div>
+      ) : (
+        <p className="admin__suave">
+          {total === 0 ? "Aún no hay equipos." : "Todos los equipos ya pitchearon. 🎉"}
+        </p>
+      )}
+      {error && <p className="error-texto">{error}</p>}
+    </section>
+  );
+}

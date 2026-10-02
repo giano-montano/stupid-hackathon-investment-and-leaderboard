@@ -4,6 +4,7 @@ import { useConexion } from "../../conexion/hooks";
 import { Cargando } from "../../componentes/Cargando";
 import { IndicadorConexion } from "../../componentes/IndicadorConexion";
 import { PantallaLobby } from "./pantallas/PantallaLobby";
+import { PantallaPitch } from "./pantallas/PantallaPitch";
 import "./stage.css";
 
 export default function VistaStage() {
@@ -18,8 +19,11 @@ export default function VistaStage() {
   }
 
   let pantalla;
-  // Tickets siguientes: ramas por fase (pitch actual / ronda / teaser / revelado).
+  // Tickets siguientes: ramas por fase (ronda / teaser / revelado).
   switch (vista.fase) {
+    case "pitches":
+      pantalla = <PantallaPitch vista={vista} />;
+      break;
     default:
       pantalla = <PantallaLobby vista={vista} />;
   }
