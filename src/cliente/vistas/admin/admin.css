@@ -1,0 +1,219 @@
+/* Vista /admin (laptop). Clases con prefijo admin__. */
+.admin {
+  min-height: 100dvh;
+  background: var(--fondo-claro);
+}
+
+.admin__login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 12vh 1.5rem 2rem;
+  text-align: center;
+}
+.admin__pin {
+  text-align: center;
+  letter-spacing: 0.3em;
+}
+
+.admin__titulo {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--indigo);
+}
+.admin__suave {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+.admin__ok {
+  color: var(--verde-oscuro);
+  font-weight: 700;
+}
+
+.admin__panel {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 3rem;
+}
+
+.admin__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.admin__chip {
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--indigo);
+  color: var(--texto-claro);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.admin__links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-left: auto;
+}
+.admin__links a,
+.admin__link-boton {
+  color: var(--indigo);
+  font-weight: 600;
+  text-decoration: none;
+}
+.admin__link-boton {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--texto-suave);
+}
+
+.admin__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .admin__grid {
+    grid-template-columns: 1fr;
+  }
+}
+.admin__columna {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin__seccion {
+  background: var(--superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.25rem 1.5rem;
+}
+.admin__seccion h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+.admin__seccion--peligro {
+  border: 2px solid rgb(229 72 77 / 0.35);
+}
+.admin__seccion-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.admin__check {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.admin__personas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.admin__persona {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eceaf5;
+}
+.admin__persona:last-child {
+  border-bottom: 0;
+}
+.admin__persona-avatar {
+  position: relative;
+}
+.admin__punto {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--superficie);
+  background: #b9b6cc;
+}
+.admin__punto--on {
+  background: var(--verde-oscuro);
+}
+.admin__persona-nombre {
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin__acciones,
+.admin__fusion {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--texto-suave);
+}
+
+.admin__mini {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #d9d7ea;
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.admin__mini:hover {
+  border-color: var(--indigo);
+}
+.admin__mini:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.admin__mini--peligro {
+  color: var(--peligro);
+}
+.admin__mini--peligro:hover {
+  border-color: var(--peligro);
+}
+.admin__select {
+  padding: 0.35rem 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #d9d7ea;
+  font: inherit;
+}
+
+.admin__fila {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+.admin__numero {
+  width: 8rem;
+  font-size: 1.1rem;
+}
+
+.admin__boton-peligro {
+  background: var(--peligro);
+  color: #fff;
+}
+.admin__boton-peligro:hover {
+  background: #c93a3f;
+}

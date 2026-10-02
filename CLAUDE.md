@@ -116,3 +116,7 @@ Los sobres (`hola`, `cmd`, `vista`, `ack`, `error`) están en `src/protocolo/ind
 
 - Worker `stupid-hackathon-dsc` en la cuenta de Cloudflare autenticada en esta máquina (`npx wrangler whoami`).
 - `ADMIN_PIN`: en local va en `.dev.vars` (copia `.dev.vars.example`); en producción, `npx wrangler secret put ADMIN_PIN`. El DO lo pasa al motor como `entorno.adminPin`.
+  - **Local**: `cp .dev.vars.example .dev.vars` y edita `ADMIN_PIN=...`; reinicia `npm run dev` (Vite lo lee al arrancar: "Using secrets defined in .dev.vars").
+  - **Producción**: `npx wrangler secret put ADMIN_PIN` (pide el valor por consola; no hace falta redeploy). Para cambiarlo, repite el comando. `npx wrangler secret list` confirma que existe.
+  - Sin `ADMIN_PIN` configurado nadie puede entrar a `/admin` (error `admin_no_configurado`).
+  - Login (`login(pin)`, ticket 03): comparación en tiempo constante; tras 5 fallos seguidos se bloquea 60 s. Un PIN incorrecto llega como ack con `respuesta: { ok: false, mensaje }` (no como error) para que el motor pueda contar el intento. Si es correcto, el ack trae `{ ok: true, token }`: la laptop lo guarda (`guardarTokenAdmin`) y re-identifica el socket. El `reset` conserva los tokens de admin y la config.
