@@ -89,3 +89,78 @@
   opacity: 0.7;
   font-size: 1.1rem;
 }
+
+/* ---------- Equipos en el lobby (ticket 02) ---------- */
+
+.stage__equipos {
+  margin-top: 1.5rem;
+}
+
+.stage__equipos-titulo {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  color: var(--verde-acento);
+}
+
+.stage__equipos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage__equipo {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radio);
+  background: var(--superficie-oscura);
+  border: 1px solid rgb(117 228 111 / 0.25);
+}
+
+.stage__equipo-cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stage__equipo-nombre {
+  font-size: 1.3rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.stage__equipo-cuenta {
+  flex-shrink: 0;
+  min-width: 2rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--verde);
+  color: #0b2a09;
+  font-weight: 900;
+  text-align: center;
+}
+
+.stage__equipo-proyecto {
+  margin: 0.2rem 0 0;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+
+.stage__equipo-miembros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage__equipo-miembros li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}

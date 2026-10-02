@@ -42,3 +42,150 @@
   color: var(--indigo);
   font-weight: 600;
 }
+
+/* ---------- Equipos (ticket 02) ---------- */
+
+.asistente__yo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.asistente__pestanas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  padding: 4px;
+  border-radius: var(--radio);
+  background: rgb(63 55 151 / 0.1);
+}
+.asistente__pestanas button {
+  min-height: 44px;
+  border: 0;
+  border-radius: calc(var(--radio) - 4px);
+  background: transparent;
+  color: var(--indigo);
+  font-weight: 700;
+  cursor: pointer;
+}
+.asistente__pestanas button.activa {
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.asistente__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+.asistente__formulario .boton,
+.asistente__formulario .campo {
+  width: 100%;
+}
+
+.asistente__campo-codigo {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 0.4em;
+  padding-left: 1.4em; /* compensa el letter-spacing del último carácter */
+  text-transform: uppercase;
+}
+
+.asistente__tarjeta {
+  width: 100%;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+.asistente__tarjeta .asistente__titulo {
+  margin: 0.15rem 0 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.asistente__etiqueta {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--verde-oscuro);
+}
+
+.asistente__proyecto {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.asistente__enlace {
+  margin-top: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--indigo);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.asistente__codigo {
+  margin: 0.25rem 0;
+  font-size: clamp(3.5rem, 20vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  padding-left: 0.15em;
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}
+
+.asistente__qr {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+.asistente__qr > div {
+  box-shadow: inset 0 0 0 2px #e6e4f2;
+}
+
+.asistente__miembros {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.asistente__miembros li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.asistente__fila {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+}
+.asistente__fila .boton {
+  flex: 1;
+  width: auto;
+}
+
+.asistente__cambio {
+  border: 2px solid var(--verde);
+}
+.asistente__cambio p {
+  margin: 0 0 0.75rem;
+}

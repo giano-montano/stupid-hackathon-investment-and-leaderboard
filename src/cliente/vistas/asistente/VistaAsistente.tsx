@@ -6,12 +6,15 @@ import { borrarTokenSesion, leerTokenSesion } from "../../conexion/sesion";
 import { Cargando } from "../../componentes/Cargando";
 import { IndicadorConexion } from "../../componentes/IndicadorConexion";
 import { PantallaEntrar } from "./pantallas/PantallaEntrar";
-import { PantallaDentro } from "./pantallas/PantallaDentro";
+import { PantallaSinEquipo } from "./pantallas/PantallaSinEquipo";
+import { PantallaMiEquipo } from "./pantallas/PantallaMiEquipo";
+import { useCodigoPendiente } from "./codigoPendiente";
 import "./asistente.css";
 
 export default function VistaAsistente() {
   const { vista, estadoSocket, identificado } = useConexion("asistente");
   const [sesionCerrada, setSesionCerrada] = useState(false);
+  const [codigoPendiente, descartarCodigo] = useCodigoPendiente();
 
   // Token guardado pero el servidor no lo reconoce (expulsado o reset): se olvida y se vuelve a entrar.
   useEffect(() => {
@@ -24,9 +27,22 @@ export default function VistaAsistente() {
   if (!vista) return <Cargando texto="Conectando…" />;
 
   let pantalla;
-  if (!vista.yo) pantalla = <PantallaEntrar sesionCerrada={sesionCerrada} />;
-  // Tickets siguientes: agregar aquí ramas por fase/estado (equipo, pitch, inversión, revelado…).
-  else pantalla = <PantallaDentro vista={vista} yo={vista.yo} />;
+  if (!vista.yo) pantalla = <PantallaEntrar sesionCerrada={sesionCerrada} codigoEquipo={codigoPendiente} />;
+  // Tickets siguientes: agregar aquí ramas por fase/estado (pitch, inversión, revelado…).
+  else if (!vista.miEquipo)
+    pantalla = (
+      <PantallaSinEquipo yo={vista.yo} codigoPendiente={codigoPendiente} descartarCodigo={descartarCodigo} />
+    );
+  else
+    pantalla = (
+      <PantallaMiEquipo
+        vista={vista}
+        yo={vista.yo}
+        equipo={vista.miEquipo}
+        codigoPendiente={codigoPendiente}
+        descartarCodigo={descartarCodigo}
+      />
+    );
 
   return (
     <div className="asistente">

@@ -4,14 +4,14 @@
 
 **Blocked by:** 01 — Esqueleto y entrar
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Comandos del motor: `crearEquipo`, `unirseEquipo(codigo)`, `salirEquipo` y `editarEquipo`, con tests.
-- [ ] Código de equipo: 4 letras mayúsculas, único y sin caracteres ambiguos (O/0, I/1).
-- [ ] Un código inválido devuelve un error claro en la UI.
-- [ ] Escanear el QR del equipo abre `/` con el código precargado. Si el asistente aún no entró, primero entra y luego se une solo.
-- [ ] Salir o cambiarse de equipo solo se permite en fase `lobby`; después del primer pitch, el motor responde error. Por ahora la fase es siempre `lobby`; dejar test con el estado forzado.
-- [ ] Unirse a un equipo se permite en cualquier fase.
-- [ ] Editar nombre de equipo/proyecto se permite a miembros hasta que su pitch empiece (con test sobre el estado del equipo).
-- [ ] UI móvil: crear / unirme / ver mi equipo (código + QR + miembros con avatar) / editar.
-- [ ] Stage lobby: lista de equipos con sus miembros y avatares.
+- [x] Comandos del motor: `crearEquipo`, `unirseEquipo(codigo)`, `salirEquipo` y `editarEquipo`, con tests.
+- [x] Código de equipo: 4 letras mayúsculas, único y sin caracteres ambiguos (O/0, I/1).
+- [x] Un código inválido devuelve un error claro en la UI.
+- [x] Escanear el QR del equipo abre `/` con el código precargado. Si el asistente aún no entró, primero entra y luego se une solo.
+- [x] Salir o cambiarse de equipo solo se permite en fase `lobby`; después del primer pitch, el motor responde error. Por ahora la fase es siempre `lobby`; dejar test con el estado forzado.
+- [x] Unirse a un equipo se permite en cualquier fase.
+- [x] Editar nombre de equipo/proyecto se permite a miembros hasta que su pitch empiece (con test sobre el estado del equipo).
+- [x] UI móvil: crear / unirme / ver mi equipo (código + QR + miembros con avatar) / editar.
+- [x] Stage lobby: lista de equipos con sus miembros y avatares.

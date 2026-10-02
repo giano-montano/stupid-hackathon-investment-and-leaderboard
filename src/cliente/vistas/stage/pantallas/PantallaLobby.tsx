@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "../../../componentes/Logo";
 import { QR } from "../../../componentes/QR";
 import type { VistaStage } from "../tipos";
+import { EquiposLobby } from "./EquiposLobby";
 
 export function PantallaLobby({ vista }: { vista: VistaStage }) {
   const urlEntrada = `${location.origin}/`;
@@ -20,7 +21,7 @@ export function PantallaLobby({ vista }: { vista: VistaStage }) {
 
       <main className="stage__lobby-cuerpo">
         <div className="stage__qr">
-          <QR valor={urlEntrada} tamano={360} />
+          <QR valor={urlEntrada} tamano={vista.equipos.length > 0 ? 260 : 360} />
           <p className="stage__url">{urlEntrada.replace(/^https?:\/\//, "")}</p>
         </div>
 
@@ -46,6 +47,8 @@ export function PantallaLobby({ vista }: { vista: VistaStage }) {
           )}
         </div>
       </main>
+
+      <EquiposLobby equipos={vista.equipos} />
     </div>
   );
 }
